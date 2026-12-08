@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="./data-science-portal/standalone-static/mbu-logo.png" />
+  <title>MBU Cloud Computing Digital Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="cloud-computing.css" />
+</head>
+<body>
+  <!-- Backdrop for Three-Line Drawer -->
+  <div id="ccBackdrop" class="drawer-backdrop" hidden></div>
+
+  <!-- Three-Line Menu Drawer -->
+  <aside id="ccDrawer" class="app-sidebar" aria-label="Portal Navigation" aria-hidden="true">
+    <div class="sidebar-header">
+      <div class="sidebar-brand" id="ccDrawerBrand" role="button" tabindex="0">
+        <img src="./data-science-portal/standalone-static/mbu-logo.png" alt="MBU Logo" class="sidebar-logo" />
+        <div class="sidebar-brand-text">
+          <span class="sidebar-eyebrow">MOHAN BABU UNIV</span>
+          <span class="sidebar-title">CLOUD COMPUTING</span>
+        </div>
+      </div>
+      <button id="ccDrawerClose" class="drawer-close" type="button" aria-label="Close navigation menu">&times;</button>
+    </div>
+
+    <div class="sidebar-body">
+      <a href="index.html#subjects" class="sidebar-nav-item sidebar-back-link">
+        <span class="nav-emoji" aria-hidden="true">&larr;</span>
+        <span>Back to Subjects</span>
+      </a>
+
+      <div class="sidebar-group-title">PORTAL NAVIGATION</div>
+      <nav class="sidebar-nav-list" aria-label="Cloud Computing sections">
+        <button class="sidebar-nav-item active" type="button" data-cc-tab="modules">
+          <span class="nav-emoji" aria-hidden="true">📚</span>
+          <span>Modules</span>
+        </button>
+        <button class="sidebar-nav-item" type="button" data-cc-tab="lab">
+          <span class="nav-emoji" aria-hidden="true">🧪</span>
+          <span>Lab</span>
+        </button>
+        <button class="sidebar-nav-item" type="button" data-cc-tab="tools">
+          <span class="nav-emoji" aria-hidden="true">🛠️</span>
+          <span>Tools</span>
+        </button>
+        <button class="sidebar-nav-item" type="button" data-cc-tab="resources">
+          <span class="nav-emoji" aria-hidden="true">📖</span>
+          <span>Resources</span>
+        </button>
+        <button class="sidebar-nav-item" type="button" data-cc-tab="projects">
+          <span class="nav-emoji" aria-hidden="true">💻</span>
+          <span>Projects</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-student-card">
+        <img src="./data-science-portal/standalone-static/student-profile.jpg" alt="M. Pradyumna Devi" class="student-avatar" />
+        <div class="student-meta">
+          <span class="student-name">M. Pradyumna Devi</span>
+          <span class="student-roll">Roll: 24102A030078</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Single-Row Top Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button
+          id="ccMenuToggle"
+          class="hamburger-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="ccDrawer"
+        >
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <div class="brand-logo-frame" title="Mohan Babu University">
+          <img src="./data-science-portal/standalone-static/mbu-logo.png" alt="Mohan Babu University Logo" />
+        </div>
+
+        <a href="#modules" class="portal-title" data-cc-tab="modules">
+          <span class="brand-highlight">CLOUD COMPUTING</span>
+          <span class="brand-sub">DIGITAL LIBRARY</span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <a href="index.html#subjects" class="back-to-portal-btn" title="Return to Subjects">
+          <span aria-hidden="true">&larr;</span>
+          <span>Subjects</span>
+        </a>
+
+        <div class="profile-pill" title="Student Profile">
+          <img src="./data-science-portal/standalone-static/student-profile.jpg" alt="M. Pradyumna Devi" class="profile-avatar" />
+          <div class="profile-meta">
+            <span class="profile-name">M. Pradyumna Devi</span>
+            <span class="profile-roll">Roll: 24102A030078</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Horizontal Single-Line Tab Bar -->
+  <nav class="portal-tabs-nav" aria-label="Primary sections">
+    <div class="container tabs-track">
+      <button class="portal-nav-tab active" type="button" data-cc-tab="modules">📚 Modules</button>
+      <button class="portal-nav-tab" type="button" data-cc-tab="lab">🧪 Lab</button>
+      <button class="portal-nav-tab" type="button" data-cc-tab="tools">🛠️ Tools</button>
+      <button class="portal-nav-tab" type="button" data-cc-tab="resources">📖 Resources</button>
+      <button class="portal-nav-tab" type="button" data-cc-tab="projects">💻 Projects</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Modules (Extracted from Course Handout 22IT102003) -->
+    <section id="cc-tab-modules" class="tab-panel active">
+      <div class="section-box box-modules modules-header-box">
+        <div>
+          <h1>📚 Modules</h1>
+          <p class="section-sub">22IT102003 &bull; Cloud Computing &bull; III B.Tech VI Semester &bull; 45 Periods</p>
+        </div>
+        <span class="modules-count-badge">5 Core Modules</span>
+      </div>
+
+      <div class="modules-grid">
+        <!-- Module 1 -->
+        <article class="module-card mod-blue">
+          <div class="module-card-top">
+            <span class="module-badge badge-blue">MODULE 1</span>
+            <span class="module-meta-pill">10 Periods &bull; CO1</span>
+          </div>
+          <h2 class="module-title">Fundamental Cloud Computing and Virtualization</h2>
+          <p class="module-desc">
+            Origin and influences of cloud computing, core concepts, risks, characteristics, and virtualization technologies.
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Curriculum Topics &amp; Sub-Topics (9)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>Cloud Computing: Origin and influences</li>
+              <li>Basic concepts and terminology</li>
+              <li>Goals and benefits, Risks and challenges</li>
+              <li>Roles and boundaries and Cloud characteristics</li>
+              <li>Introduction to Virtualization</li>
+              <li>Characteristics of Virtualization</li>
+              <li>Taxonomy of virtualization technologies</li>
+              <li>Pros and cons of virtualization</li>
+              <li>Virtualization Technologies: Xen, VMware and Hyper-V</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Module 2 -->
+        <article class="module-card mod-purple">
+          <div class="module-card-top">
+            <span class="module-badge badge-purple">MODULE 2</span>
+            <span class="module-meta-pill">08 Periods &bull; CO2</span>
+          </div>
+          <h2 class="module-title">Understanding Cloud Models and Architectures</h2>
+          <p class="module-desc">
+            NIST &amp; Cloud Cube models, deployment and service models, cloud computing stack, and browser-based cloud OS.
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Curriculum Topics &amp; Sub-Topics (7)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>Cloud Models: NIST model</li>
+              <li>Cloud Cube model</li>
+              <li>Deployment models: Public, Private, Hybrid and Community</li>
+              <li>Service models: IaaS, PaaS and SaaS</li>
+              <li>Understanding Cloud Architecture: Exploring the Cloud Computing Stack</li>
+              <li>Composability, Infrastructure, Platforms, Virtual Appliances, Communication Protocols, Applications</li>
+              <li>Connecting to the Cloud: The Jolicloud Netbook OS and Chromium OS - The Browser as an Operating System</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Module 3 -->
+        <article class="module-card mod-emerald">
+          <div class="module-card-top">
+            <span class="module-badge badge-emerald">MODULE 3</span>
+            <span class="module-meta-pill">09 Periods &bull; CO3</span>
+          </div>
+          <h2 class="module-title">Understanding Cloud Services, Applications and Capacity Planning</h2>
+          <p class="module-desc">
+            IaaS workloads, PaaS, SaaS &amp; SOA, Identity &amp; Compliance as a Service, and cloud capacity planning metrics.
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Curriculum Topics &amp; Sub-Topics (8)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>Infrastructure as a Service (IaaS): IaaS workloads, Pods, aggregation, and silos</li>
+              <li>Platform as a Service (PaaS), Software as a Service (SaaS)</li>
+              <li>SaaS characteristics, Open SaaS and SOA, Salesforce.com and CRM SaaS</li>
+              <li>Identity as a Service (IDaaS): Identity, Networked identity service classes</li>
+              <li>Identity system codes of conduct and IDaaS interoperability</li>
+              <li>Compliance as a Service (CaaS)</li>
+              <li>Capacity Planning: Defining Baseline and Metrics, Baseline measurements, System metrics, Load Testing</li>
+              <li>Resource ceilings, Server and instance types, Network Capacity and Scaling</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Module 4 -->
+        <article class="module-card mod-amber">
+          <div class="module-card-top">
+            <span class="module-badge badge-amber">MODULE 4</span>
+            <span class="module-meta-pill">10 Periods &bull; CO4</span>
+          </div>
+          <h2 class="module-title">Exploring Platform as a Service (PaaS)</h2>
+          <p class="module-desc">
+            PaaS application frameworks, Google Web Services &amp; App Engine, Microsoft Cloud Services, and Windows Azure.
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Curriculum Topics &amp; Sub-Topics (6)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>PaaS Application Frameworks: Drupal, Eccentex AppBase 3.0, LongJump, Squarespace</li>
+              <li>WaveMaker and Wolf Frameworks</li>
+              <li>Exploring Platform as a Service using Google Web Services: Surveying the Google Application Portfolio</li>
+              <li>Google Toolkit and Working with the Google App Engine</li>
+              <li>Exploring Platform as a Service using Microsoft Cloud Services &amp; Defining the Windows Azure Platform</li>
+              <li>Windows Live: Windows Live Essentials, Windows Live Home and Windows Live for Mobile</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Module 5 -->
+        <article class="module-card mod-rose">
+          <div class="module-card-top">
+            <span class="module-badge badge-rose">MODULE 5</span>
+            <span class="module-meta-pill">08 Periods &bull; CO5</span>
+          </div>
+          <h2 class="module-title">Exploring Infrastructure as a Service (IaaS)</h2>
+          <p class="module-desc">
+            Amazon Web Services components, Amazon EC2 compute &amp; pricing, S3/EBS/CloudFront storage, and SimpleDB/RDS databases.
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Curriculum Topics &amp; Sub-Topics (6)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>Understanding Amazon Web Services, Amazon Web Service Components and Services</li>
+              <li>Working with Elastic Compute Cloud (EC2): Amazon Machine Images, Pricing models, System images and software</li>
+              <li>Creating an account and instance on EC2</li>
+              <li>Working with Amazon Storage Systems: Amazon Simple Storage System (S3), Amazon Elastic Block Store (EBS) and CloudFront</li>
+              <li>Understanding Amazon Database Services: Amazon SimpleDB</li>
+              <li>Amazon Relational Database Service (RDS) and Choosing a database for AWS</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Lab (Experiential Learning Exercises Extracted from Course Handout 22IT102003) -->
+    <section id="cc-tab-lab" class="tab-panel" hidden>
+      <div class="section-box box-lab modules-header-box">
+        <div>
+          <h1>🧪 Lab</h1>
+          <p class="section-sub">Experiential Learning &bull; List of Exercises &bull; 22IT102003 Cloud Computing</p>
+        </div>
+        <span class="lab-count-badge">12 Exercises</span>
+      </div>
+
+      <div class="modules-grid">
+        <!-- Exercise 1 -->
+        <article class="module-card mod-blue">
+          <div class="module-card-top">
+            <span class="module-badge badge-blue">EXERCISE 01</span>
+            <span class="module-meta-pill">VirtualBox &bull; IaaS</span>
+          </div>
+          <h2 class="module-title">Ubuntu Virtual Machine on VirtualBox</h2>
+          <p class="module-desc">
+            Create a Virtual Machine on Virtual Box with Ubuntu 14LTs files, 2GB RAM and 200GB Hard Disk configuration through Infrastructure as a Service (IaaS).
+          </p>
+        </article>
+
+        <!-- Exercise 2 -->
+        <article class="module-card mod-blue">
+          <div class="module-card-top">
+            <span class="module-badge badge-blue">EXERCISE 02</span>
+            <span class="module-meta-pill">Virtual PC &bull; IaaS</span>
+          </div>
+          <h2 class="module-title">Windows Virtual Machine on Virtual PC</h2>
+          <p class="module-desc">
+            Create a Virtual Machine on Virtual PC with Windows, 2GB RAM and 200GB Hard Disk configuration through Infrastructure as a Service (IaaS).
+          </p>
+        </article>
+
+        <!-- Exercise 3 -->
+        <article class="module-card mod-purple">
+          <div class="module-card-top">
+            <span class="module-badge badge-purple">EXERCISE 03</span>
+            <span class="module-meta-pill">AWS VPC</span>
+          </div>
+          <h2 class="module-title">Virtual Private Cloud (VPC) Setup</h2>
+          <p class="module-desc">
+            Create Virtual Private Cloud (VPC) with subnets, route table and Internet gateway using AWS Management Console.
+          </p>
+        </article>
+
+        <!-- Exercise 4 -->
+        <article class="module-card mod-purple">
+          <div class="module-card-top">
+            <span class="module-badge badge-purple">EXERCISE 04</span>
+            <span class="module-meta-pill">AWS EC2</span>
+          </div>
+          <h2 class="module-title">EC2 Instance &amp; Bookstore Home Page</h2>
+          <p class="module-desc">
+            Create a virtual machine instance with 2GB RAM and 200 GB hard disk configuration on Amazon Web Services (AWS) cloud through Elastic Compute Cloud (EC2) service and develop a home web page for online bookstore information.
+          </p>
+        </article>
+
+        <!-- Exercise 5 -->
+        <article class="module-card mod-emerald">
+          <div class="module-card-top">
+            <span class="module-badge badge-emerald">EXERCISE 05</span>
+            <span class="module-meta-pill">AWS S3</span>
+          </div>
+          <h2 class="module-title">Bookstore Catalogue on Amazon S3</h2>
+          <p class="module-desc">
+            Develop a catalogue web page for online bookstore and create a Simple Storage System (S3) bucket on Amazon Web Services (AWS) cloud and upload catalogue web page into S3 bucket.
+          </p>
+        </article>
+
+        <!-- Exercise 6 -->
+        <article class="module-card mod-emerald">
+          <div class="module-card-top">
+            <span class="module-badge badge-emerald">EXERCISE 06</span>
+            <span class="module-meta-pill">AWS Lambda &bull; Qwiklabs</span>
+          </div>
+          <h2 class="module-title">Event-Driven AWS Lambda &amp; S3 Trigger</h2>
+          <p class="module-desc">
+            Compute the following tasks through AWS Lambda function in an event-driven environment using Qwiklabs Cloud:
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Sub-Tasks (4)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>i. Create an AWS Lambda function</li>
+              <li>ii. Configure an Amazon S3 bucket as a Lambda Event Source</li>
+              <li>iii. Trigger a Lambda function by uploading an object to Amazon S3</li>
+              <li>iv. Monitor AWS Lambda S3 functions through Amazon CloudWatch Log</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Exercise 7 -->
+        <article class="module-card mod-amber">
+          <div class="module-card-top">
+            <span class="module-badge badge-amber">EXERCISE 07</span>
+            <span class="module-meta-pill">DynamoDB &bull; Qwiklabs</span>
+          </div>
+          <h2 class="module-title">Amazon DynamoDB Operations</h2>
+          <p class="module-desc">
+            Compute the following tasks through Amazon DynamoDB using Qwiklabs Cloud:
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Sub-Tasks (4)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>i. Create an Amazon DynamoDB table</li>
+              <li>ii. Enter data into an Amazon DynamoDB table</li>
+              <li>iii. Query an Amazon DynamoDB table</li>
+              <li>iv. Delete an Amazon DynamoDB table</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Exercise 8 -->
+        <article class="module-card mod-amber">
+          <div class="module-card-top">
+            <span class="module-badge badge-amber">EXERCISE 08</span>
+            <span class="module-meta-pill">Google Cloud &bull; Qwiklabs</span>
+          </div>
+          <h2 class="module-title">Google Cloud Pub/Sub &amp; Dialogflow Assistant</h2>
+          <p class="module-desc">
+            Google Cloud Pub/Sub messaging operations and Google Assistant quote generator using Actions &amp; Dialogflow:
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Sub-Tasks (4)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>(a) i. Setup a topic to hold data (Google Cloud Pub/Sub)</li>
+              <li>(a) ii. Subscribe to a topic to access the data</li>
+              <li>(a) iii. Publish and then consume messages with a pull subscriber</li>
+              <li>(b) Create a Google Assistant environment through Actions and Dialogflow for building an Assistant application that generates quotes when prompted by a user using Qwiklabs Cloud</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Exercise 9 -->
+        <article class="module-card mod-rose">
+          <div class="module-card-top">
+            <span class="module-badge badge-rose">EXERCISE 09</span>
+            <span class="module-meta-pill">IBM Cloud</span>
+          </div>
+          <h2 class="module-title">IBM Watson Studio, App Deploy &amp; Chatbot</h2>
+          <p class="module-desc">
+            Python programming, application deployment, and chatbot development in IBM Cloud Environment:
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Sub-Tasks (3)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>(a) Implement a Python Program using Watson Studio in IBM Cloud Environment</li>
+              <li>(b) Deploy and Run any application in IBM Cloud Environment</li>
+              <li>(c) Develop a chat bot using Watson Assistant in IBM Cloud Environment</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Exercise 10 -->
+        <article class="module-card mod-rose">
+          <div class="module-card-top">
+            <span class="module-badge badge-rose">EXERCISE 10</span>
+            <span class="module-meta-pill">Cloud Analyst</span>
+          </div>
+          <h2 class="module-title">Cloud Analyst Simulation &amp; Load Balancing</h2>
+          <p class="module-desc">
+            Multi-region data center simulation and Service Broker / Load Balancing policy comparison:
+          </p>
+          <details class="module-topics-dropdown">
+            <summary class="module-topics-summary">
+              <span>Sub-Tasks (2)</span>
+              <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <ul class="module-topics-body">
+              <li>(a) Create two data centers in different regions with 10-20 physical host, 6-10 userbases, 100-250 executable instructions length per request using Cloud Analyst simulation tool</li>
+              <li>(b) Evaluate and generate reports for 10(a) with different Service Broker and Load Balancing Policies. Sketch out the comparison report on different policies</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Exercise 11 -->
+        <article class="module-card mod-blue">
+          <div class="module-card-top">
+            <span class="module-badge badge-blue">EXERCISE 11</span>
+            <span class="module-meta-pill">ThingSpeak IoT</span>
+          </div>
+          <h2 class="module-title">IoT Monitoring with ThingSpeak Cloud</h2>
+          <p class="module-desc">
+            Create an instance for connecting, monitoring and visualizing Internet of Things (IoT) device data through Thingspeak cloud.
+          </p>
+        </article>
+
+        <!-- Exercise 12 -->
+        <article class="module-card mod-purple">
+          <div class="module-card-top">
+            <span class="module-badge badge-purple">EXERCISE 12</span>
+            <span class="module-meta-pill">Team Project</span>
+          </div>
+          <h2 class="module-title">Mini Project</h2>
+          <p class="module-desc">
+            Form a group of maximum 3 members as a team and assign unique projects for each team.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tools (Without data) -->
+    <section id="cc-tab-tools" class="tab-panel" hidden>
+      <div class="section-box box-tools">
+        <h1>🛠️ Tools</h1>
+      </div>
+    </section>
+
+    <!-- Resources (Without data) -->
+    <section id="cc-tab-resources" class="tab-panel" hidden>
+      <div class="section-box box-resources">
+        <h1>📖 Resources</h1>
+      </div>
+    </section>
+
+    <!-- Projects (Without data) -->
+    <section id="cc-tab-projects" class="tab-panel" hidden>
+      <div class="section-box box-projects">
+        <h1>💻 Projects</h1>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <img src="./data-science-portal/standalone-static/mbu-logo.png" alt="Mohan Babu University Logo" class="footer-logo" />
+      <span>MBU &bull; CLOUD COMPUTING DIGITAL LIBRARY</span>
+    </div>
+  </footer>
+
+  <script src="cloud-computing.js"></script>
+</body>
+</html>
+
