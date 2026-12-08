@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="./data-science-portal/standalone-static/mbu-logo.png" />
   <title>Cloud Computing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,15 +34,7 @@
         </button>
 
         <a href="#home" class="brand" data-tab="home">
-          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.91A6 6 0 0 0 6.8 8.3 4 4 0 0 0 6.5 19Z"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <img src="./data-science-portal/standalone-static/mbu-logo.png" alt="MBU Logo" class="brand-mbu-logo" />
           <span class="brand-text">Cloud Computing</span>
         </a>
       </div>
@@ -55,6 +48,14 @@
         <button class="nav-tab" type="button" data-tab="skill-learn">🚀 Skill Learn</button>
         <button class="nav-tab" type="button" data-tab="career">🎯 Career</button>
       </nav>
+
+      <button class="header-profile-pill" id="headerProfileBtn" type="button" title="View Student Profile & Resume">
+        <img src="./data-science-portal/standalone-static/student-profile.jpg" alt="M. Pradyumna Devi" class="header-profile-avatar" />
+        <span class="header-profile-text">
+          <strong>M. Pradyumna Devi</strong>
+          <small>24102A030078</small>
+        </span>
+      </button>
     </div>
   </header>
 
@@ -81,83 +82,547 @@
       <li><button class="drawer-link" type="button" data-tab="skill-learn">🚀 Skill Learn</button></li>
       <li><button class="drawer-link" type="button" data-tab="career">🎯 Career</button></li>
     </ul>
+    <div class="drawer-footer">
+      <button class="drawer-profile-btn" id="drawerProfileBtn" type="button">
+        <img src="./data-science-portal/standalone-static/student-profile.jpg" alt="M. Pradyumna Devi" />
+        <div>
+          <strong>M. Pradyumna Devi</strong>
+          <span>Roll: 24102A030078</span>
+        </div>
+      </button>
+    </div>
   </aside>
 
   <!-- Main Content -->
   <main class="container main-content">
+    <!-- HOME TAB -->
     <section id="tab-home" class="tab-panel active">
       <div class="hero">
+        <div class="hero-badges">
+          <span class="hero-pill">🎓 Mohan Babu University</span>
+          <span class="hero-pill">🏫 School of Computing &bull; Dept. of Data Science</span>
+        </div>
         <h1 class="hero-title">☁️ Cloud Computing</h1>
+        <p class="hero-subtitle">
+          Unified academic learning hub for Cloud Computing, Data Science labs, hackathons,
+          hands-on projects, technical skill tracking, and career readiness.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-hero-white" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">
+            ☁️ Open Cloud Computing Portal &nearr;
+          </a>
+          <button class="btn-hero-glass" type="button" data-tab="subjects">
+            📚 Explore Subjects
+          </button>
+          <button class="btn-hero-glass" type="button" id="heroProfileBtn">
+            👤 Profile &amp; Resume
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Profile Card on Home Page (matching DS Portal Profile) -->
+      <section class="home-profile-card" aria-label="Student Profile">
+        <div class="home-profile-left">
+          <img
+            src="./data-science-portal/standalone-static/student-profile.jpg"
+            alt="Mudimela Pradyumna Devi"
+            class="home-profile-avatar"
+          />
+          <div class="home-profile-info">
+            <div class="home-profile-badges">
+              <span class="profile-tag tag-blue">Roll: 24102A030078</span>
+              <span class="profile-tag tag-purple">Section - 2</span>
+              <span class="profile-tag tag-emerald">CGPA: 9.43 / 10</span>
+            </div>
+            <h2>Mudimela Pradyumna Devi</h2>
+            <p class="home-profile-dept">
+              B.Tech Computer Science and Engineering (Data Science) &bull; Mohan Babu University
+            </p>
+            <p class="home-profile-meta">
+              Faculty Mentor: <strong>S. Bosubabu</strong> (Assistant Professor) &bull; Nandyal, Andhra Pradesh
+            </p>
+            <div class="home-profile-socials">
+              <a href="https://www.linkedin.com/in/mudimela-pradyumna-devi-137a18367/" target="_blank" rel="noopener noreferrer" class="social-mini-pill">LinkedIn &nearr;</a>
+              <a href="https://github.com/pradyumna-devi" target="_blank" rel="noopener noreferrer" class="social-mini-pill">GitHub &nearr;</a>
+              <a href="https://leetcode.com/pradyumna_devi" target="_blank" rel="noopener noreferrer" class="social-mini-pill">LeetCode &nearr;</a>
+              <a href="https://www.instagram.com/teched_telugu?utm_source=qr&mdxt=MWhhbmljZmxpOHVoMA==" target="_blank" rel="noopener noreferrer" class="social-mini-pill">TechEd Telugu &nearr;</a>
+            </div>
+          </div>
+        </div>
+        <div class="home-profile-actions">
+          <button class="btn-action-primary" type="button" id="homeOpenProfileModalBtn">👤 Full Profile</button>
+          <button class="btn-action-secondary" type="button" id="homeViewResumeBtn">📄 View Resume</button>
+          <a
+            class="btn-action-secondary"
+            href="./data-science-portal/standalone-static/Mudimela_Pradyumna_Devi_Resume.pdf"
+            download="Mudimela_Pradyumna_Devi_Resume.pdf"
+          >
+            ⬇️ Download PDF
+          </a>
+        </div>
+      </section>
+
+      <div class="home-section-head">
+        <h2>Explore Portal Sections</h2>
+        <p>Jump directly to subjects, hackathons, projects, skill roadmap, or career paths.</p>
       </div>
 
       <div class="card-grid">
         <a class="card" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">
           <span class="card-emoji" aria-hidden="true">☁️</span>
           <h2>Cloud Computing</h2>
+          <p class="card-desc">Course 22IT102003: 5 syllabus modules &amp; 12 hands-on lab exercises.</p>
         </a>
         <button class="card" type="button" data-tab="subjects">
           <span class="card-emoji" aria-hidden="true">📚</span>
           <h2>Subjects</h2>
+          <p class="card-desc">Access both Cloud Computing and Data Science interactive portals.</p>
         </button>
         <button class="card" type="button" data-tab="hackathons">
           <span class="card-emoji" aria-hidden="true">🏆</span>
           <h2>Hackathons</h2>
+          <p class="card-desc">Zonal hackathon highlights, Agni Drishti, and competition tracks.</p>
         </button>
         <button class="card" type="button" data-tab="project">
           <span class="card-emoji" aria-hidden="true">💻</span>
           <h2>Project</h2>
+          <p class="card-desc">Geospatial fire intelligence, n8n Telegram bot, and AWS builds.</p>
         </button>
         <button class="card" type="button" data-tab="skill-learn">
           <span class="card-emoji" aria-hidden="true">🚀</span>
           <h2>Skill Learn</h2>
+          <p class="card-desc">Interactive checklist across programming, DSA, cloud, and certs.</p>
         </button>
         <button class="card" type="button" data-tab="career">
           <span class="card-emoji" aria-hidden="true">🎯</span>
           <h2>Career</h2>
+          <p class="card-desc">Career objective, education milestones, and target engineering roles.</p>
         </button>
       </div>
     </section>
 
+    <!-- SUBJECTS TAB -->
     <section id="tab-subjects" class="tab-panel" hidden>
       <div class="section-box">
         <h1>📚 Subjects</h1>
+        <p class="section-lead">Choose a subject below to launch its dedicated full-screen learning &amp; lab portal.</p>
       </div>
       <div class="card-grid grid-2">
-        <a class="card" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">
+        <a class="card subject-card" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">
           <span class="card-emoji" aria-hidden="true">☁️</span>
           <h2>Cloud Computing</h2>
+          <p class="card-desc">22IT102003 &bull; 5 Modules (45 Periods) &bull; 12 Experiential Learning Lab Exercises</p>
+          <span class="card-cta">Open Cloud Computing Portal &nearr;</span>
         </a>
-        <a class="card" href="./data-science-portal/standalone-static/index.html" target="_blank" rel="noopener noreferrer">
+        <a class="card subject-card" href="./data-science-portal/standalone-static/index.html" target="_blank" rel="noopener noreferrer">
           <span class="card-emoji" aria-hidden="true">📊</span>
           <h2>Data Science</h2>
+          <p class="card-desc">Modules &amp; Study Guides &bull; Interactive Python 3.12 WASM Lab &bull; Tools &amp; Datasets</p>
+          <span class="card-cta">Open Data Science Portal &nearr;</span>
         </a>
       </div>
     </section>
 
+    <!-- HACKATHONS TAB -->
     <section id="tab-hackathons" class="tab-panel" hidden>
       <div class="section-box">
         <h1>🏆 Hackathons</h1>
+        <p class="section-lead">Hackathon qualifications, innovation builds, and cloud competition focus areas.</p>
+      </div>
+      <div class="card-grid grid-2 content-grid">
+        <article class="info-card accent-rose">
+          <span class="info-badge badge-rose">Achievement &bull; 2026</span>
+          <h3>Aspire For Her &times; Logitech Women Who Master Hackathon 2026</h3>
+          <p>Qualified for the <strong>Zonal Round</strong>, competing on real-world engineering problem solving and rapid prototyping.</p>
+        </article>
+
+        <article class="info-card accent-amber">
+          <span class="info-badge badge-amber">Hackathon Build</span>
+          <h3>Agni Drishti &ndash; Industrial Fire Intelligence</h3>
+          <p>Geospatial surveillance workflow using NASA FIRMS thermal hotspot data, OpenStreetMap context, and ML classification into industrial, forest, agricultural, or unknown sources.</p>
+        </article>
+
+        <article class="info-card accent-blue">
+          <span class="info-badge badge-blue">Cloud Track</span>
+          <h3>Serverless &amp; Event-Driven Cloud Prototypes</h3>
+          <p>Rapidly deploy scalable APIs and event triggers using AWS Lambda, Amazon S3, DynamoDB, and Google Cloud Pub/Sub.</p>
+        </article>
+
+        <article class="info-card accent-emerald">
+          <span class="info-badge badge-emerald">Prep Checklist</span>
+          <h3>48-Hour Demo Readiness</h3>
+          <p>Focus on a live working prototype URL, clean UI presentation, clear cloud architecture diagram, and measurable impact.</p>
+        </article>
       </div>
     </section>
 
+    <!-- PROJECT TAB -->
     <section id="tab-project" class="tab-panel" hidden>
       <div class="section-box">
         <h1>💻 Project</h1>
+        <p class="section-lead">Academic, hackathon, automation, and cloud engineering projects.</p>
+      </div>
+      <div class="card-grid grid-2 content-grid">
+        <article class="info-card accent-emerald">
+          <span class="info-badge badge-emerald">Geospatial AI &amp; ML</span>
+          <h3>Agni Drishti &ndash; Industrial Fire Intelligence</h3>
+          <p>Identifies and classifies persistent thermal hotspots using NASA FIRMS and OpenStreetMap features with a planned GIS situational awareness dashboard.</p>
+          <div class="tag-row">
+            <span class="mini-tag">Python</span>
+            <span class="mini-tag">NASA FIRMS</span>
+            <span class="mini-tag">OpenStreetMap</span>
+            <span class="mini-tag">Machine Learning</span>
+          </div>
+        </article>
+
+        <article class="info-card accent-blue">
+          <span class="info-badge badge-blue">Automation</span>
+          <h3>Telegram Automation Bot using n8n</h3>
+          <p>Event-driven workflow automation bot built in n8n with conditional routing logic to process and respond to user messages automatically.</p>
+          <div class="tag-row">
+            <span class="mini-tag">n8n</span>
+            <span class="mini-tag">Telegram Bot API</span>
+            <span class="mini-tag">Webhooks</span>
+          </div>
+        </article>
+
+        <article class="info-card accent-purple">
+          <span class="info-badge badge-purple">AWS IaaS &amp; Storage</span>
+          <h3>Online Bookstore on AWS EC2 &amp; S3</h3>
+          <p>Cloud-hosted bookstore home page on Amazon EC2 paired with an online catalogue deployed into an Amazon S3 bucket.</p>
+          <div class="tag-row">
+            <span class="mini-tag">AWS EC2</span>
+            <span class="mini-tag">Amazon S3</span>
+            <span class="mini-tag">AWS VPC</span>
+          </div>
+        </article>
+
+        <article class="info-card accent-amber">
+          <span class="info-badge badge-amber">Data Science Lab</span>
+          <h3>NLP Sentiment, Customer Segmentation &amp; Time Series</h3>
+          <p>Interactive Python 3.12 lab implementations covering K-Means clustering, BeautifulSoup scraping + VADER sentiment, Naive Bayes emotion detection, and ARIMA/ADF analysis.</p>
+          <div class="tag-row">
+            <span class="mini-tag">Pandas</span>
+            <span class="mini-tag">Scikit-Learn</span>
+            <span class="mini-tag">Matplotlib</span>
+          </div>
+        </article>
       </div>
     </section>
 
+    <!-- SKILL LEARN TAB -->
     <section id="tab-skill-learn" class="tab-panel" hidden>
       <div class="section-box">
         <h1>🚀 Skill Learn</h1>
+        <p class="section-lead">Track your core programming, data science, cloud, and certification milestones.</p>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>Learning Progress</span>
+          <strong id="skillProgressText">0 of 6 completed</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="skillProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="skill-checklist" id="skillChecklist">
+        <label class="skill-row">
+          <input type="checkbox" data-skill="langs" />
+          <div>
+            <strong>1. Programming Languages (Java, Python, C, C++)</strong>
+            <span>Object-oriented programming, clean syntax, and problem-solving fluency.</span>
+          </div>
+        </label>
+        <label class="skill-row">
+          <input type="checkbox" data-skill="dsa" />
+          <div>
+            <strong>2. Data Structures &amp; Algorithms</strong>
+            <span>Arrays, trees, graphs, dynamic programming, and LeetCode coding practice.</span>
+          </div>
+        </label>
+        <label class="skill-row">
+          <input type="checkbox" data-skill="cloud" />
+          <div>
+            <strong>3. Cloud Computing Foundations (AWS, GCP, Azure)</strong>
+            <span>Virtualization, IaaS/PaaS/SaaS, EC2, S3, Lambda, DynamoDB, and VPC networking.</span>
+          </div>
+        </label>
+        <label class="skill-row">
+          <input type="checkbox" data-skill="data" />
+          <div>
+            <strong>4. Data Science &amp; Databases (NumPy, Pandas, MySQL)</strong>
+            <span>Data wrangling, visualization, relational SQL queries, and ML workflows.</span>
+          </div>
+        </label>
+        <label class="skill-row">
+          <input type="checkbox" data-skill="tools" />
+          <div>
+            <strong>5. Developer Tools &amp; Web Stacks (Git, GitHub, React, Flask, Node.js)</strong>
+            <span>Version control workflows, VS Code / Eclipse, and full-stack app development.</span>
+          </div>
+        </label>
+        <label class="skill-row">
+          <input type="checkbox" data-skill="certs" />
+          <div>
+            <strong>6. Industry Specializations &amp; Content Creation</strong>
+            <span>Microsoft Python Development, Google Data Analytics, and TechEd Telugu tutorials.</span>
+          </div>
+        </label>
       </div>
     </section>
 
+    <!-- CAREER TAB -->
     <section id="tab-career" class="tab-panel" hidden>
       <div class="section-box">
         <h1>🎯 Career</h1>
+        <p class="section-lead">Career objective, academic track record, certifications, and target engineering roles.</p>
+      </div>
+
+      <div class="objective-banner">
+        <strong>Career Objective</strong>
+        <p>
+          Motivated Computer Science and Engineering (Data Science) student seeking an opportunity to apply skills in Java, Python, data structures, and problem-solving. Eager to contribute to real-world projects, learn from experienced professionals, and grow as a software developer.
+        </p>
+      </div>
+
+      <div class="card-grid grid-2 content-grid">
+        <article class="info-card accent-blue">
+          <span class="info-badge badge-blue">Target Role</span>
+          <h3>Software &amp; Cloud Engineer</h3>
+          <p>Build scalable backend services and cloud infrastructure using Python, Java, AWS (EC2, S3, Lambda, RDS), and CI/CD tools.</p>
+        </article>
+
+        <article class="info-card accent-purple">
+          <span class="info-badge badge-purple">Target Role</span>
+          <h3>Data Science &amp; ML Developer</h3>
+          <p>Analyze datasets, engineer features, and build predictive &amp; NLP pipelines using Pandas, Scikit-Learn, and visualization tools.</p>
+        </article>
+
+        <article class="info-card accent-emerald">
+          <span class="info-badge badge-emerald">Certifications</span>
+          <h3>Verified Specializations</h3>
+          <ul class="clean-bullets">
+            <li>Microsoft Python Development Specialization &ndash; Microsoft</li>
+            <li>Google Data Analytics Specialization &ndash; Google</li>
+            <li>IBM / Coursera tracks: React, Node.js/Express, Python/Flask</li>
+          </ul>
+        </article>
+
+        <article class="info-card accent-amber">
+          <span class="info-badge badge-amber">Education</span>
+          <h3>Academic Track Record</h3>
+          <ul class="clean-bullets">
+            <li><strong>Mohan Babu University</strong> (2024&ndash;Present) &bull; B.Tech CSE (Data Science) &bull; CGPA: 9.43/10</li>
+            <li><strong>SR Junior College</strong> (2024) &bull; Class XII &bull; 96.4%</li>
+            <li><strong>Keshava Reddy School</strong> (2022) &bull; Class X &bull; 95.33%</li>
+          </ul>
+        </article>
       </div>
     </section>
   </main>
+
+  <!-- Modal 1: Full Student Profile Modal -->
+  <div class="modal-overlay" id="profileModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Student Profile &amp; Academic Credentials</h3>
+          <p>Mohan Babu University &bull; School of Computing</p>
+        </div>
+        <button class="modal-close-btn" id="closeProfileModalBtn" type="button" aria-label="Close profile modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-hero">
+          <img src="./data-science-portal/standalone-static/student-profile.jpg" alt="Mudimela Pradyumna Devi" class="modal-avatar" />
+          <div>
+            <h2>Mudimela Pradyumna Devi</h2>
+            <span class="modal-hero-badge">B.Tech CSE (Data Science) &bull; Mohan Babu University</span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>Academic Details &amp; Faculty Information</h4>
+          <div class="modal-info-grid">
+            <div class="modal-info-box">
+              <small>Roll Number</small>
+              <strong>24102A030078</strong>
+            </div>
+            <div class="modal-info-box">
+              <small>Department</small>
+              <strong>Computer Science and Engineering (Data Science)</strong>
+            </div>
+            <div class="modal-info-box">
+              <small>Section &amp; CGPA</small>
+              <strong>Section - 2 &bull; CGPA: 9.43 / 10.0</strong>
+            </div>
+            <div class="modal-info-box">
+              <small>Faculty Mentor</small>
+              <strong>S. Bosubabu (Assistant Professor)</strong>
+            </div>
+            <div class="modal-info-box">
+              <small>Location</small>
+              <strong>Nandyal, Andhra Pradesh</strong>
+            </div>
+            <div class="modal-info-box">
+              <small>Email</small>
+              <strong><a href="mailto:mudimelapradyumnadevi@gmail.com">mudimelapradyumnadevi@gmail.com</a></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>Professional Handles &amp; Profiles</h4>
+          <div class="modal-social-grid">
+            <div class="modal-social-item">
+              <div>
+                <strong>LinkedIn</strong>
+                <span>in/mudimela-pradyumna-devi-137a18367</span>
+              </div>
+              <a href="https://www.linkedin.com/in/mudimela-pradyumna-devi-137a18367/" target="_blank" rel="noopener noreferrer">Connect &nearr;</a>
+            </div>
+            <div class="modal-social-item">
+              <div>
+                <strong>GitHub</strong>
+                <span>@pradyumna-devi</span>
+              </div>
+              <a href="https://github.com/pradyumna-devi" target="_blank" rel="noopener noreferrer">Visit &nearr;</a>
+            </div>
+            <div class="modal-social-item">
+              <div>
+                <strong>Instagram / TechEd Telugu</strong>
+                <span>@teched_telugu</span>
+              </div>
+              <a href="https://www.instagram.com/teched_telugu?utm_source=qr&mdxt=MWhhbmljZmxpOHVoMA==" target="_blank" rel="noopener noreferrer">Channel &nearr;</a>
+            </div>
+            <div class="modal-social-item">
+              <div>
+                <strong>LeetCode</strong>
+                <span>leetcode.com/pradyumna_devi</span>
+              </div>
+              <a href="https://leetcode.com/pradyumna_devi" target="_blank" rel="noopener noreferrer">Profile &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-resume-box">
+          <div>
+            <strong>Mudimela_Pradyumna_Devi_Resume.pdf</strong>
+            <span>B.Tech in CSE (Data Science) &bull; Mohan Babu University</span>
+          </div>
+          <div class="modal-resume-btns">
+            <button class="btn-action-primary" id="openResumeFromProfileBtn" type="button">📄 View Resume</button>
+            <a
+              class="btn-action-secondary"
+              href="./data-science-portal/standalone-static/Mudimela_Pradyumna_Devi_Resume.pdf"
+              download="Mudimela_Pradyumna_Devi_Resume.pdf"
+            >
+              ⬇️ Download PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Resume Preview Modal -->
+  <div class="modal-overlay" id="resumeModal" hidden>
+    <div class="modal-card modal-resume-viewer">
+      <div class="modal-header">
+        <div>
+          <h3>Curriculum Vitae Preview</h3>
+          <p>Official Academic &amp; Technical Resume &bull; Mohan Babu University</p>
+        </div>
+        <div class="resume-modal-top-actions">
+          <button class="btn-action-secondary" id="printResumeBtn" type="button">🖨️ Print</button>
+          <a
+            class="btn-action-primary"
+            href="./data-science-portal/standalone-static/Mudimela_Pradyumna_Devi_Resume.pdf"
+            download="Mudimela_Pradyumna_Devi_Resume.pdf"
+          >
+            ⬇️ Download
+          </a>
+          <button class="modal-close-btn" id="closeResumeModalBtn" type="button" aria-label="Close resume modal">&times;</button>
+        </div>
+      </div>
+
+      <div class="resume-viewport">
+        <div class="resume-sheet">
+          <div class="resume-sheet-head">
+            <h1>Mudimela Pradyumna Devi</h1>
+            <p>
+              Nandyal, Andhra Pradesh &bull;
+              <a href="mailto:mudimelapradyumnadevi@gmail.com">mudimelapradyumnadevi@gmail.com</a> &bull;
+              <a href="tel:+919182361994">+91 9182361994</a>
+            </p>
+            <p>
+              <a href="https://www.linkedin.com/in/mudimela-pradyumna-devi-137a18367/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull;
+              <a href="https://github.com/pradyumna-devi" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+              <a href="https://www.instagram.com/teched_telugu?utm_source=qr&mdxt=MWhhbmljZmxpOHVoMA==" target="_blank" rel="noopener noreferrer">TechEd Telugu</a> &bull;
+              <a href="https://www.facebook.com/share/1FDxpk9QBn/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            </p>
+          </div>
+
+          <div class="resume-block">
+            <h4>Career Objective</h4>
+            <p>
+              Motivated Computer Science and Engineering (Data Science) student seeking an opportunity to apply my skills in Java, Python, data structures, and problem-solving. Eager to contribute to real-world projects, learn from experienced professionals, and grow as a software developer.
+            </p>
+          </div>
+
+          <div class="resume-block">
+            <h4>Education</h4>
+            <div class="resume-edu-row">
+              <strong>Mohan Babu University &mdash; B.Tech, CSE (Data Science)</strong>
+              <span>Aug 2024 &ndash; Present &bull; CGPA: 9.43/10</span>
+            </div>
+            <div class="resume-edu-row">
+              <strong>SR Junior College &mdash; Class XII (BIEAP)</strong>
+              <span>2024 &bull; 96.4%</span>
+            </div>
+            <div class="resume-edu-row">
+              <strong>Keshava Reddy School &mdash; Class X (BSEAP)</strong>
+              <span>2022 &bull; 95.33%</span>
+            </div>
+          </div>
+
+          <div class="resume-block">
+            <h4>Technical Skills</h4>
+            <ul>
+              <li><strong>Programming Languages:</strong> Java, Python, C, C++</li>
+              <li><strong>Core Concepts:</strong> Data Structures and Algorithms, Object-Oriented Programming, Problem Solving</li>
+              <li><strong>Databases:</strong> MySQL</li>
+              <li><strong>Tools:</strong> Git, GitHub, VS Code, Eclipse</li>
+            </ul>
+          </div>
+
+          <div class="resume-block">
+            <h4>Projects</h4>
+            <p><strong>Agni Drishti &ndash; Industrial Fire Intelligence</strong> (Hackathon Project) &mdash; Geospatial thermal surveillance system using NASA FIRMS, OpenStreetMap, and ML classification.</p>
+            <p><strong>Telegram Automation Bot using n8n</strong> (Automation Project) &mdash; Event-driven workflow automation bot with conditional message routing.</p>
+          </div>
+
+          <div class="resume-block">
+            <h4>Achievements &amp; Certifications</h4>
+            <ul>
+              <li>Qualified for the zonal round of the <strong>Aspire For Her &times; Logitech Women Who Master Hackathon 2026</strong>.</li>
+              <li>Programming education content creator for <strong>TechEd Telugu</strong> (Java &amp; DSA).</li>
+              <li>Microsoft Python Development Specialization &ndash; Microsoft; Google Data Analytics Specialization &ndash; Google.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="./data-science-portal/standalone-static/mbu-logo.png" alt="MBU Logo" class="footer-logo" />
+      <span>MBU &bull; Cloud Computing &amp; Data Science Portal</span>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
