@@ -308,18 +308,67 @@
         </div>
 
         <div class="skill-tracks-grid" id="skillTrackGrid" role="tablist" aria-label="Skill tracks">
-          <button type="button" class="skill-track-card active" data-skill-track="langs" role="tab" aria-selected="true">
-            <div class="skill-track-top">
-              <span class="skill-track-icon" aria-hidden="true">💻</span>
-              <span class="pct-pill" data-pct-skill="langs">0%</span>
+          <div class="skill-track-wrap has-dropdown">
+            <button type="button" class="skill-track-card active" data-skill-track="langs" role="tab" aria-selected="true" aria-haspopup="true">
+              <div class="skill-track-top">
+                <span class="skill-track-icon" aria-hidden="true">💻</span>
+                <span class="pct-pill" data-pct-skill="langs">0%</span>
+              </div>
+              <strong>1. Programming Languages <span class="hover-caret" aria-hidden="true">▾</span></strong>
+              <small>Hover or click for Java, Python, C, C++ &bull; 32 Topics</small>
+              <div class="mini-progress-track" aria-hidden="true">
+                <div class="mini-progress-fill" data-bar-skill="langs" style="width: 0%"></div>
+              </div>
+              <span class="skill-track-count" data-count-skill="langs">0 / 32 completed</span>
+            </button>
+
+            <!-- Hover Dropdown List for Java, Python, C, C++ -->
+            <div class="lang-hover-menu" id="langHoverMenu" role="menu" aria-label="Select programming language">
+              <div class="lang-hover-menu-inner">
+                <div class="lang-hover-head">Choose Language</div>
+                <button type="button" class="lang-hover-item" data-lang="java" role="menuitem">
+                  <span class="lang-hover-left">
+                    <span aria-hidden="true">☕</span>
+                    <span>
+                      <strong>Java</strong>
+                      <small>Main.java &bull; 8 topics</small>
+                    </span>
+                  </span>
+                  <span class="pct-pill" data-pct-lang="java">0%</span>
+                </button>
+                <button type="button" class="lang-hover-item" data-lang="python" role="menuitem">
+                  <span class="lang-hover-left">
+                    <span aria-hidden="true">🐍</span>
+                    <span>
+                      <strong>Python</strong>
+                      <small>main.py &bull; 8 topics</small>
+                    </span>
+                  </span>
+                  <span class="pct-pill" data-pct-lang="python">0%</span>
+                </button>
+                <button type="button" class="lang-hover-item" data-lang="c" role="menuitem">
+                  <span class="lang-hover-left">
+                    <span aria-hidden="true">⚙️</span>
+                    <span>
+                      <strong>C</strong>
+                      <small>main.c &bull; 8 topics</small>
+                    </span>
+                  </span>
+                  <span class="pct-pill" data-pct-lang="c">0%</span>
+                </button>
+                <button type="button" class="lang-hover-item" data-lang="cpp" role="menuitem">
+                  <span class="lang-hover-left">
+                    <span aria-hidden="true">⚡</span>
+                    <span>
+                      <strong>C++</strong>
+                      <small>main.cpp &bull; 8 topics</small>
+                    </span>
+                  </span>
+                  <span class="pct-pill" data-pct-lang="cpp">0%</span>
+                </button>
+              </div>
             </div>
-            <strong>1. Programming Languages</strong>
-            <small>Java, Python, C, C++ &bull; 32 Topics</small>
-            <div class="mini-progress-track" aria-hidden="true">
-              <div class="mini-progress-fill" data-bar-skill="langs" style="width: 0%"></div>
-            </div>
-            <span class="skill-track-count" data-count-skill="langs">0 / 32 completed</span>
-          </button>
+          </div>
 
           <button type="button" class="skill-track-card" data-skill-track="dsa" role="tab" aria-selected="false">
             <div class="skill-track-top">

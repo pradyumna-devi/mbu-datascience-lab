@@ -1016,7 +1016,7 @@
 
   const skillTrackCards = document.querySelectorAll('.skill-track-card[data-skill-track]');
   const langSubPanel = document.getElementById('langSubSelectorPanel');
-  const langCards = document.querySelectorAll('.lang-card[data-lang]');
+  const langTriggers = document.querySelectorAll('[data-lang]');
 
   const overallPercentBadge = document.getElementById('overallPercentBadge');
   const overallProgressCount = document.getElementById('overallProgressCount');
@@ -1122,16 +1122,16 @@
       if (countEl) countEl.textContent = `${stats.done} / ${stats.total} completed`;
     });
 
-    // 2. Update each Language sub-card (Java, Python, C, C++)
+    // 2. Update each Language sub-card & hover dropdown item (Java, Python, C, C++)
     ['java', 'python', 'c', 'cpp'].forEach((langKey) => {
       const stats = countTrackStats(langKey);
-      const pill = document.querySelector(`[data-pct-lang="${langKey}"]`);
-      const bar = document.querySelector(`[data-bar-lang="${langKey}"]`);
-      if (pill) {
+      document.querySelectorAll(`[data-pct-lang="${langKey}"]`).forEach((pill) => {
         pill.textContent = `${stats.pct}%`;
         pill.classList.toggle('is-full', stats.pct === 100 && stats.total > 0);
-      }
-      if (bar) bar.style.width = `${stats.pct}%`;
+      });
+      document.querySelectorAll(`[data-bar-lang="${langKey}"]`).forEach((bar) => {
+        bar.style.width = `${stats.pct}%`;
+      });
     });
 
     // 3. Update Overall Progress Banner
@@ -1288,10 +1288,12 @@
       langSubPanel.hidden = activeSkillGroup !== 'langs';
     }
 
-    langCards.forEach((card) => {
-      const isSelected = card.dataset.lang === trackKey;
-      card.classList.toggle('active', isSelected);
-      card.setAttribute('aria-selected', String(isSelected));
+    langTriggers.forEach((el) => {
+      const isSelected = el.dataset.lang === trackKey;
+      el.classList.toggle('active', isSelected);
+      if (el.getAttribute('role') === 'tab') {
+        el.setAttribute('aria-selected', String(isSelected));
+      }
     });
 
     wsBadgeEl.textContent = trackCfg.badge;
@@ -1330,9 +1332,11 @@
     activeTrackKey = null;
     workspaceEl.hidden = true;
     if (clearLangHighlight) {
-      langCards.forEach((card) => {
-        card.classList.remove('active');
-        card.setAttribute('aria-selected', 'false');
+      langTriggers.forEach((el) => {
+        el.classList.remove('active');
+        if (el.getAttribute('role') === 'tab') {
+          el.setAttribute('aria-selected', 'false');
+        }
       });
     }
   }
@@ -1546,8 +1550,11 @@
     card.addEventListener('click', () => selectSkillGroup(card.dataset.skillTrack));
   });
 
-  langCards.forEach((card) => {
-    card.addEventListener('click', () => openTrack(card.dataset.lang));
+  langTriggers.forEach((el) => {
+    el.addEventListener('click', () => {
+      el.blur();
+      openTrack(el.dataset.lang);
+    });
   });
 
   closeWsBtn?.addEventListener('click', () => closeWorkspace(true));
