@@ -280,79 +280,214 @@
     <section id="tab-skill-learn" class="tab-panel" hidden>
       <div class="section-box">
         <h1>🚀 Skill Learn</h1>
-        <p class="section-lead">Master Programming Languages with interactive lesson contents and a built-in multi-language IDE, plus track your skill milestones.</p>
+        <p class="section-lead">Explore all 6 skill tracks with interactive lesson contents, built-in multi-language IDE, and live percentage completion.</p>
       </div>
 
-      <!-- Programming Languages Hub -->
-      <section class="lang-hub" id="programmingLanguagesHub" aria-label="Programming Languages">
+      <!-- Overall Percentage Progress Card -->
+      <div class="overall-progress-card">
+        <div class="overall-progress-top">
+          <div>
+            <strong>Overall Skill Mastery</strong>
+            <span id="overallProgressCount">0 of 62 lessons completed across 6 skills</span>
+          </div>
+          <span class="overall-percent-pill" id="overallPercentBadge">0%</span>
+        </div>
+        <div class="progress-track progress-track-lg" aria-hidden="true">
+          <div id="overallProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- All 6 Skill Tracks Hub -->
+      <section class="lang-hub" id="programmingLanguagesHub" aria-label="All Skills Learning Hub">
         <div class="lang-hub-head">
           <div>
-            <h2>💻 Programming Languages</h2>
-            <p>Click a language below to view its structured contents and open the language-specific IDE.</p>
+            <h2>🎯 Select a Skill Track</h2>
+            <p>Click any skill below to browse its contents, track completion %, and practice in the IDE.</p>
           </div>
-          <span class="lang-hub-pill">4 Languages &bull; 32 Interactive Lessons</span>
+          <span class="lang-hub-pill">6 Skills &bull; 62 Interactive Lessons</span>
         </div>
 
-        <div class="lang-selector-grid" role="tablist" aria-label="Choose programming language">
-          <button type="button" class="lang-card lang-java" data-lang="java" role="tab" aria-selected="false">
-            <span class="lang-icon" aria-hidden="true">☕</span>
-            <div class="lang-card-body">
-              <strong>Java</strong>
-              <span>8 Topics &bull; Main.java</span>
-              <small>OOP, Arrays, Collections &amp; Exceptions</small>
+        <div class="skill-tracks-grid" id="skillTrackGrid" role="tablist" aria-label="Skill tracks">
+          <button type="button" class="skill-track-card active" data-skill-track="langs" role="tab" aria-selected="true">
+            <div class="skill-track-top">
+              <span class="skill-track-icon" aria-hidden="true">💻</span>
+              <span class="pct-pill" data-pct-skill="langs">0%</span>
             </div>
+            <strong>1. Programming Languages</strong>
+            <small>Java, Python, C, C++ &bull; 32 Topics</small>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div class="mini-progress-fill" data-bar-skill="langs" style="width: 0%"></div>
+            </div>
+            <span class="skill-track-count" data-count-skill="langs">0 / 32 completed</span>
           </button>
 
-          <button type="button" class="lang-card lang-python" data-lang="python" role="tab" aria-selected="false">
-            <span class="lang-icon" aria-hidden="true">🐍</span>
-            <div class="lang-card-body">
-              <strong>Python</strong>
-              <span>8 Topics &bull; main.py</span>
-              <small>Python 3.12, Data Structures &amp; OOP</small>
+          <button type="button" class="skill-track-card" data-skill-track="dsa" role="tab" aria-selected="false">
+            <div class="skill-track-top">
+              <span class="skill-track-icon" aria-hidden="true">🧠</span>
+              <span class="pct-pill" data-pct-skill="dsa">0%</span>
             </div>
+            <strong>2. Data Structures &amp; Algorithms</strong>
+            <small>Arrays, Stacks, Trees, Graphs &amp; DP &bull; 6 Topics</small>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div class="mini-progress-fill" data-bar-skill="dsa" style="width: 0%"></div>
+            </div>
+            <span class="skill-track-count" data-count-skill="dsa">0 / 6 completed</span>
           </button>
 
-          <button type="button" class="lang-card lang-c" data-lang="c" role="tab" aria-selected="false">
-            <span class="lang-icon" aria-hidden="true">⚙️</span>
-            <div class="lang-card-body">
-              <strong>C</strong>
-              <span>8 Topics &bull; main.c</span>
-              <small>Pointers, Arrays, Structs &amp; Memory</small>
+          <button type="button" class="skill-track-card" data-skill-track="cloud" role="tab" aria-selected="false">
+            <div class="skill-track-top">
+              <span class="skill-track-icon" aria-hidden="true">☁️</span>
+              <span class="pct-pill" data-pct-skill="cloud">0%</span>
             </div>
+            <strong>3. Cloud Computing Foundations</strong>
+            <small>AWS VPC, S3, Lambda, DynamoDB &amp; Scaling &bull; 6 Topics</small>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div class="mini-progress-fill" data-bar-skill="cloud" style="width: 0%"></div>
+            </div>
+            <span class="skill-track-count" data-count-skill="cloud">0 / 6 completed</span>
           </button>
 
-          <button type="button" class="lang-card lang-cpp" data-lang="cpp" role="tab" aria-selected="false">
-            <span class="lang-icon" aria-hidden="true">⚡</span>
-            <div class="lang-card-body">
-              <strong>C++</strong>
-              <span>8 Topics &bull; main.cpp</span>
-              <small>Modern C++17, OOP &amp; STL Containers</small>
+          <button type="button" class="skill-track-card" data-skill-track="data" role="tab" aria-selected="false">
+            <div class="skill-track-top">
+              <span class="skill-track-icon" aria-hidden="true">📊</span>
+              <span class="pct-pill" data-pct-skill="data">0%</span>
             </div>
+            <strong>4. Data Science &amp; Databases</strong>
+            <small>Stats, Wrangling, SQLite SQL &amp; ML &bull; 6 Topics</small>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div class="mini-progress-fill" data-bar-skill="data" style="width: 0%"></div>
+            </div>
+            <span class="skill-track-count" data-count-skill="data">0 / 6 completed</span>
+          </button>
+
+          <button type="button" class="skill-track-card" data-skill-track="tools" role="tab" aria-selected="false">
+            <div class="skill-track-top">
+              <span class="skill-track-icon" aria-hidden="true">🛠️</span>
+              <span class="pct-pill" data-pct-skill="tools">0%</span>
+            </div>
+            <strong>5. Developer Tools &amp; Web Stacks</strong>
+            <small>Git, ES6 JS, Flask, Node &amp; React State &bull; 6 Topics</small>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div class="mini-progress-fill" data-bar-skill="tools" style="width: 0%"></div>
+            </div>
+            <span class="skill-track-count" data-count-skill="tools">0 / 6 completed</span>
+          </button>
+
+          <button type="button" class="skill-track-card" data-skill-track="certs" role="tab" aria-selected="false">
+            <div class="skill-track-top">
+              <span class="skill-track-icon" aria-hidden="true">🏅</span>
+              <span class="pct-pill" data-pct-skill="certs">0%</span>
+            </div>
+            <strong>6. Industry Specializations &amp; Content</strong>
+            <small>Microsoft Python, Google Data &amp; TechEd Telugu &bull; 6 Topics</small>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div class="mini-progress-fill" data-bar-skill="certs" style="width: 0%"></div>
+            </div>
+            <span class="skill-track-count" data-count-skill="certs">0 / 6 completed</span>
           </button>
         </div>
 
-        <!-- Dynamic Language Contents + IDE Workspace -->
+        <!-- Programming Languages Sub-Selector (Java, Python, C, C++) -->
+        <div class="lang-subpanel" id="langSubSelectorPanel">
+          <div class="lang-subpanel-head">
+            <strong>Choose a Language under Programming Languages:</strong>
+            <span>Click any language card to open its contents &amp; IDE</span>
+          </div>
+          <div class="lang-selector-grid" role="tablist" aria-label="Choose programming language">
+            <button type="button" class="lang-card lang-java" data-lang="java" role="tab" aria-selected="false">
+              <span class="lang-icon" aria-hidden="true">☕</span>
+              <div class="lang-card-body">
+                <div class="lang-card-title-row">
+                  <strong>Java</strong>
+                  <span class="pct-pill" data-pct-lang="java">0%</span>
+                </div>
+                <span>8 Topics &bull; Main.java</span>
+                <small>OOP, Arrays, Collections &amp; Exceptions</small>
+                <div class="mini-progress-track" aria-hidden="true">
+                  <div class="mini-progress-fill" data-bar-lang="java" style="width: 0%"></div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="lang-card lang-python" data-lang="python" role="tab" aria-selected="false">
+              <span class="lang-icon" aria-hidden="true">🐍</span>
+              <div class="lang-card-body">
+                <div class="lang-card-title-row">
+                  <strong>Python</strong>
+                  <span class="pct-pill" data-pct-lang="python">0%</span>
+                </div>
+                <span>8 Topics &bull; main.py</span>
+                <small>Python 3.12, Data Structures &amp; OOP</small>
+                <div class="mini-progress-track" aria-hidden="true">
+                  <div class="mini-progress-fill" data-bar-lang="python" style="width: 0%"></div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="lang-card lang-c" data-lang="c" role="tab" aria-selected="false">
+              <span class="lang-icon" aria-hidden="true">⚙️</span>
+              <div class="lang-card-body">
+                <div class="lang-card-title-row">
+                  <strong>C</strong>
+                  <span class="pct-pill" data-pct-lang="c">0%</span>
+                </div>
+                <span>8 Topics &bull; main.c</span>
+                <small>Pointers, Arrays, Structs &amp; Memory</small>
+                <div class="mini-progress-track" aria-hidden="true">
+                  <div class="mini-progress-fill" data-bar-lang="c" style="width: 0%"></div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="lang-card lang-cpp" data-lang="cpp" role="tab" aria-selected="false">
+              <span class="lang-icon" aria-hidden="true">⚡</span>
+              <div class="lang-card-body">
+                <div class="lang-card-title-row">
+                  <strong>C++</strong>
+                  <span class="pct-pill" data-pct-lang="cpp">0%</span>
+                </div>
+                <span>8 Topics &bull; main.cpp</span>
+                <small>Modern C++17, OOP &amp; STL Containers</small>
+                <div class="mini-progress-track" aria-hidden="true">
+                  <div class="mini-progress-fill" data-bar-lang="cpp" style="width: 0%"></div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Contents + Percentage Tracker + IDE Workspace -->
         <div class="lang-workspace" id="langWorkspace" hidden>
           <div class="lang-workspace-topbar">
             <div class="lang-workspace-title">
               <span class="lang-ws-badge" id="langWsBadge">☕ Java</span>
               <div>
-                <h3 id="langWsTitle">Java Programming Curriculum &amp; IDE</h3>
+                <h3 id="langWsTitle">Java Programming Contents &amp; IDE</h3>
                 <p id="langWsSubtitle">Click any topic from Contents to inspect notes and run starter code in the IDE.</p>
               </div>
             </div>
             <div class="lang-workspace-meta">
+              <div class="ws-progress-pill">
+                <span id="wsPercentText">0% (0/8)</span>
+                <div class="mini-progress-track ws-bar" aria-hidden="true">
+                  <div class="mini-progress-fill" id="wsProgressFill" style="width: 0%"></div>
+                </div>
+              </div>
               <span class="runtime-pill" id="langRuntimeBadge">OpenJDK 22</span>
-              <button type="button" class="btn-ws-close" id="closeLangWorkspaceBtn" aria-label="Close language workspace">&times; Close</button>
+              <button type="button" class="btn-ws-close" id="closeLangWorkspaceBtn" aria-label="Close workspace">&times; Close</button>
             </div>
           </div>
 
           <div class="lang-workspace-grid">
-            <!-- Left Sidebar: Contents List -->
-            <aside class="lang-topics-panel" aria-label="Language syllabus contents">
+            <!-- Left Sidebar: Contents List with Checkboxes -->
+            <aside class="lang-topics-panel" aria-label="Skill syllabus contents">
               <div class="lang-topics-head">
                 <strong>📚 List of Contents</strong>
-                <span id="langTopicsCount">8 Topics</span>
+                <div class="topics-bulk-actions">
+                  <span id="langTopicsCount">8 Topics</span>
+                  <button type="button" class="bulk-link-btn" id="wsMarkAllBtn" title="Mark all topics complete">All Done</button>
+                  <button type="button" class="bulk-link-btn" id="wsResetProgressBtn" title="Clear progress for this track">Reset</button>
+                </div>
               </div>
               <div class="lang-topic-list" id="langTopicList"></div>
             </aside>
@@ -361,8 +496,13 @@
             <div class="lang-ide-column">
               <article class="lesson-notes-card" id="langLessonCard">
                 <div class="lesson-notes-top">
-                  <span class="lesson-badge" id="lessonTopicBadge">Topic 1</span>
-                  <span class="lesson-lang-tag" id="lessonLangTag">Java</span>
+                  <div class="lesson-badges-group">
+                    <span class="lesson-badge" id="lessonTopicBadge">Topic 1</span>
+                    <span class="lesson-lang-tag" id="lessonLangTag">Java</span>
+                  </div>
+                  <button type="button" class="btn-mark-complete" id="markTopicCompleteBtn">
+                    ○ Mark Complete
+                  </button>
                 </div>
                 <h4 id="lessonTopicTitle">Select a topic</h4>
                 <p id="lessonTopicSummary"></p>
@@ -428,66 +568,6 @@
           </div>
         </div>
       </section>
-
-      <div class="milestones-header">
-        <h2>✅ Skill Milestones Checklist</h2>
-        <p>Track your overall completion across languages, DSA, cloud, and tools.</p>
-      </div>
-
-      <div class="progress-card">
-        <div class="progress-top">
-          <span>Learning Progress</span>
-          <strong id="skillProgressText">0 of 6 completed</strong>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <div id="skillProgressFill" class="progress-fill" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div class="skill-checklist" id="skillChecklist">
-        <label class="skill-row">
-          <input type="checkbox" data-skill="langs" />
-          <div>
-            <strong>1. Programming Languages (Java, Python, C, C++)</strong>
-            <span>Object-oriented programming, clean syntax, and problem-solving fluency.</span>
-          </div>
-        </label>
-        <label class="skill-row">
-          <input type="checkbox" data-skill="dsa" />
-          <div>
-            <strong>2. Data Structures &amp; Algorithms</strong>
-            <span>Arrays, trees, graphs, dynamic programming, and LeetCode coding practice.</span>
-          </div>
-        </label>
-        <label class="skill-row">
-          <input type="checkbox" data-skill="cloud" />
-          <div>
-            <strong>3. Cloud Computing Foundations (AWS, GCP, Azure)</strong>
-            <span>Virtualization, IaaS/PaaS/SaaS, EC2, S3, Lambda, DynamoDB, and VPC networking.</span>
-          </div>
-        </label>
-        <label class="skill-row">
-          <input type="checkbox" data-skill="data" />
-          <div>
-            <strong>4. Data Science &amp; Databases (NumPy, Pandas, MySQL)</strong>
-            <span>Data wrangling, visualization, relational SQL queries, and ML workflows.</span>
-          </div>
-        </label>
-        <label class="skill-row">
-          <input type="checkbox" data-skill="tools" />
-          <div>
-            <strong>5. Developer Tools &amp; Web Stacks (Git, GitHub, React, Flask, Node.js)</strong>
-            <span>Version control workflows, VS Code / Eclipse, and full-stack app development.</span>
-          </div>
-        </label>
-        <label class="skill-row">
-          <input type="checkbox" data-skill="certs" />
-          <div>
-            <strong>6. Industry Specializations &amp; Content Creation</strong>
-            <span>Microsoft Python Development, Google Data Analytics, and TechEd Telugu tutorials.</span>
-          </div>
-        </label>
-      </div>
     </section>
 
     <!-- CAREER TAB -->

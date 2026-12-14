@@ -952,13 +952,199 @@ body {
   text-decoration: line-through;
 }
 
+/* Overall Progress Card & All 6 Skills Hub */
+.overall-progress-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid #2563eb;
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  margin-top: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.overall-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.overall-progress-top strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.overall-progress-top span#overallProgressCount {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.overall-percent-pill {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.progress-track-lg {
+  height: 10px;
+}
+
+.skill-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.skill-track-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-top-width: 4px;
+  border-top-color: #3b82f6;
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.skill-track-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-track-card:nth-child(1) { border-top-color: #2563eb; }
+.skill-track-card:nth-child(2) { border-top-color: #7c3aed; }
+.skill-track-card:nth-child(3) { border-top-color: #0284c7; }
+.skill-track-card:nth-child(4) { border-top-color: #059669; }
+.skill-track-card:nth-child(5) { border-top-color: #d97706; }
+.skill-track-card:nth-child(6) { border-top-color: #e11d48; }
+
+.skill-track-card.active {
+  border-color: #2563eb;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 70%);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.14);
+}
+
+.skill-track-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.skill-track-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.pct-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.pct-pill.is-full {
+  color: #047857;
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+.skill-track-card strong {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.skill-track-card small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.mini-progress-track {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #2563eb);
+  border-radius: 999px;
+  transition: width 220ms ease;
+}
+
+.skill-track-count {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.lang-subpanel {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.lang-subpanel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.lang-subpanel-head strong {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.lang-subpanel-head span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.lang-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 /* Programming Languages Hub & Built-in IDE */
 .lang-hub {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px 26px;
-  margin-top: 22px;
+  margin-top: 18px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -1030,8 +1216,13 @@ body {
 .lang-card-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
+  flex: 1;
+}
+
+.lang-card-body .mini-progress-track {
+  margin-top: 6px;
 }
 
 .lang-card-body strong {
@@ -1120,7 +1311,53 @@ body {
 .lang-workspace-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ws-progress-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 118px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+
+.ws-progress-pill span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.ws-bar {
+  height: 5px;
+}
+
+.topics-bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bulk-link-btn {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bulk-link-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
 }
 
 .runtime-pill {
@@ -1189,11 +1426,45 @@ body {
   overflow-y: auto;
 }
 
+.lang-topic-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.topic-check-btn {
+  width: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: #94a3b8;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.topic-check-btn:hover {
+  border-color: #60a5fa;
+  color: #2563eb;
+}
+
+.topic-check-btn.checked {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
 .lang-topic-btn {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  width: 100%;
   text-align: left;
   border: 1px solid transparent;
   background: #ffffff;
@@ -1273,8 +1544,41 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-bottom: 8px;
+}
+
+.lesson-badges-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-mark-complete {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-mark-complete:hover {
+  border-color: #10b981;
+  color: #047857;
+  background: #ecfdf5;
+}
+
+.btn-mark-complete.is-done {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
 }
 
 .lesson-badge {
@@ -1934,6 +2238,10 @@ body {
     display: none;
   }
 
+  .skill-tracks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .lang-selector-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1996,6 +2304,7 @@ body {
 
   .card-grid,
   .card-grid.grid-2,
+  .skill-tracks-grid,
   .lang-selector-grid,
   .modal-info-grid,
   .modal-social-grid {
