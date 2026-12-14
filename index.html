@@ -41,7 +41,7 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <button class="nav-tab active" type="button" data-tab="home">🏠 Home</button>
-        <a class="nav-tab" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">☁️ Cloud Computing</a>
+        <button class="nav-tab" type="button" data-tab="cloud-computing">☁️ Cloud Computing</button>
         <button class="nav-tab" type="button" data-tab="subjects">📚 Subjects</button>
         <button class="nav-tab" type="button" data-tab="hackathons">🏆 Hackathons</button>
         <button class="nav-tab" type="button" data-tab="project">💻 Project</button>
@@ -75,7 +75,7 @@
     </div>
     <ul class="drawer-list">
       <li><button class="drawer-link active" type="button" data-tab="home">🏠 Home</button></li>
-      <li><a class="drawer-link" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">☁️ Cloud Computing</a></li>
+      <li><button class="drawer-link" type="button" data-tab="cloud-computing">☁️ Cloud Computing</button></li>
       <li><button class="drawer-link" type="button" data-tab="subjects">📚 Subjects</button></li>
       <li><button class="drawer-link" type="button" data-tab="hackathons">🏆 Hackathons</button></li>
       <li><button class="drawer-link" type="button" data-tab="project">💻 Project</button></li>
@@ -198,6 +198,18 @@
           <h2>Career</h2>
           <p class="card-desc">Career objective, education milestones, and target engineering roles.</p>
         </button>
+      </div>
+    </section>
+
+    <!-- CLOUD COMPUTING EMBEDDED TAB -->
+    <section id="tab-cloud-computing" class="tab-panel" hidden>
+      <div class="embedded-portal-wrap">
+        <iframe
+          src="cloud-computing.html"
+          title="Cloud Computing Portal"
+          class="embedded-portal-frame"
+          loading="lazy"
+        ></iframe>
       </div>
     </section>
 
