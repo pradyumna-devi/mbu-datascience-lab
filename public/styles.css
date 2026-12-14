@@ -390,23 +390,6 @@ body {
   animation: fadeIn 180ms ease;
 }
 
-.embedded-portal-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-.embedded-portal-frame {
-  display: block;
-  width: 100%;
-  height: calc(100vh - 150px);
-  min-height: 680px;
-  border: none;
-  background: #ffffff;
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;

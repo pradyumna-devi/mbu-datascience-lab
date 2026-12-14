@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const VALID_TABS = new Set([
     'home',
-    'cloud-computing',
     'subjects',
     'hackathons',
     'project',
