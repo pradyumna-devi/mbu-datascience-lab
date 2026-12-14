@@ -34,8 +34,7 @@
         </button>
 
         <a href="#home" class="brand" data-tab="home">
-          <img src="./data-science-portal/standalone-static/mbu-logo.png" alt="MBU Logo" class="brand-mbu-logo" />
-          <span class="brand-text">Cloud Computing</span>
+          <span class="brand-text">☁️ Cloud Computing</span>
         </a>
       </div>
 
@@ -97,27 +96,65 @@
   <main class="container main-content">
     <!-- HOME TAB -->
     <section id="tab-home" class="tab-panel active">
-      <div class="hero">
-        <div class="hero-badges">
-          <span class="hero-pill">🎓 Mohan Babu University</span>
-          <span class="hero-pill">🏫 School of Computing &bull; Dept. of Data Science</span>
+      <div class="home-bento-top">
+        <div class="hero">
+          <div class="hero-badges">
+            <span class="hero-pill">🎓 Mohan Babu University</span>
+            <span class="hero-pill">🏫 School of Computing &bull; Dept. of Data Science</span>
+          </div>
+          <h1 class="hero-title">☁️ Cloud Computing</h1>
+          <p class="hero-subtitle">
+            Unified academic learning hub for Cloud Computing, Data Science labs, hackathons,
+            hands-on projects, interactive coding IDE, and career readiness.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-hero-white" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">
+              ☁️ Open Cloud Computing Portal &nearr;
+            </a>
+            <button class="btn-hero-glass" type="button" data-tab="subjects">
+              📚 Explore Subjects
+            </button>
+            <button class="btn-hero-glass" type="button" data-tab="skill-learn">
+              💻 Open Skill IDE
+            </button>
+          </div>
         </div>
-        <h1 class="hero-title">☁️ Cloud Computing</h1>
-        <p class="hero-subtitle">
-          Unified academic learning hub for Cloud Computing, Data Science labs, hackathons,
-          hands-on projects, technical skill tracking, and career readiness.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-hero-white" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">
-            ☁️ Open Cloud Computing Portal &nearr;
-          </a>
-          <button class="btn-hero-glass" type="button" data-tab="subjects">
-            📚 Explore Subjects
-          </button>
-          <button class="btn-hero-glass" type="button" id="heroProfileBtn">
-            👤 Profile &amp; Resume
-          </button>
-        </div>
+
+        <aside class="home-snapshot-panel" aria-label="Academic and portal snapshot">
+          <div class="snapshot-head">
+            <h3>⚡ Portal &amp; Academic Snapshot</h3>
+            <span class="snapshot-tag">Sem IV &bull; Active</span>
+          </div>
+          <div class="snapshot-kpi-grid">
+            <div class="snapshot-kpi kpi-blue">
+              <strong>9.43 / 10</strong>
+              <span>Current B.Tech CGPA</span>
+            </div>
+            <div class="snapshot-kpi kpi-purple">
+              <strong>2 Portals</strong>
+              <span>Cloud &amp; Data Science</span>
+            </div>
+            <div class="snapshot-kpi kpi-emerald">
+              <strong>62 Lessons</strong>
+              <span>6 Skills + Built-in IDE</span>
+            </div>
+            <div class="snapshot-kpi kpi-amber">
+              <strong>Zonal ’26</strong>
+              <span>Aspire For Her Hackathon</span>
+            </div>
+          </div>
+          <div class="snapshot-quick-links">
+            <a href="./data-science-portal/standalone-static/index.html" target="_blank" rel="noopener noreferrer" class="snapshot-link">
+              📊 Open Data Science Studio <span>&nearr;</span>
+            </a>
+            <button type="button" class="snapshot-link" data-tab="skill-learn">
+              🚀 Practice Java / Python / C / C++ IDE <span>&rarr;</span>
+            </button>
+            <button type="button" class="snapshot-link" id="heroProfileBtn">
+              👤 View Academic Profile &amp; Resume <span>&rarr;</span>
+            </button>
+          </div>
+        </aside>
       </div>
 
       <!-- Student Profile Card on Home Page (matching DS Portal Profile) -->
@@ -191,7 +228,7 @@
         <button class="card" type="button" data-tab="skill-learn">
           <span class="card-emoji" aria-hidden="true">🚀</span>
           <h2>Skill Learn</h2>
-          <p class="card-desc">Interactive checklist across programming, DSA, cloud, and certs.</p>
+          <p class="card-desc">6 skill tracks, interactive contents, % completion tracker &amp; built-in IDE.</p>
         </button>
         <button class="card" type="button" data-tab="career">
           <span class="card-emoji" aria-hidden="true">🎯</span>
