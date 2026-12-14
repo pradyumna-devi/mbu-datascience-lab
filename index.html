@@ -34,15 +34,34 @@
         </button>
 
         <a href="#home" class="brand" data-tab="home">
-          <img src="./data-science-portal/standalone-static/mbu-logo.png" alt="MBU Logo" class="brand-mbu-logo" />
-          <span class="brand-text">Cloud Computing</span>
+          <span class="brand-text">☁️ Cloud Computing</span>
         </a>
       </div>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <button class="nav-tab active" type="button" data-tab="home">🏠 Home</button>
         <a class="nav-tab" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">☁️ Cloud Computing</a>
-        <button class="nav-tab" type="button" data-tab="subjects">📚 Subjects</button>
+        <div class="nav-dropdown">
+          <button class="nav-tab" type="button" data-tab="subjects" aria-haspopup="true">📚 Subjects <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-dropdown-menu" role="menu" aria-label="Subject portals">
+            <div class="nav-dropdown-inner">
+              <a class="nav-dropdown-item" href="cloud-computing.html" target="_blank" rel="noopener noreferrer" role="menuitem">
+                <span class="nav-dd-emoji" aria-hidden="true">☁️</span>
+                <div>
+                  <strong>Cloud Computing</strong>
+                  <small>5 Syllabus Modules &bull; 12 Labs</small>
+                </div>
+              </a>
+              <a class="nav-dropdown-item" href="./data-science-portal/standalone-static/index.html" target="_blank" rel="noopener noreferrer" role="menuitem">
+                <span class="nav-dd-emoji" aria-hidden="true">📊</span>
+                <div>
+                  <strong>Data Science</strong>
+                  <small>Guides, Python WASM Lab &amp; Tools</small>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
         <button class="nav-tab" type="button" data-tab="hackathons">🏆 Hackathons</button>
         <button class="nav-tab" type="button" data-tab="project">💻 Project</button>
         <button class="nav-tab" type="button" data-tab="skill-learn">🚀 Skill Learn</button>
@@ -97,27 +116,79 @@
   <main class="container main-content">
     <!-- HOME TAB -->
     <section id="tab-home" class="tab-panel active">
-      <div class="hero">
-        <div class="hero-badges">
-          <span class="hero-pill">🎓 Mohan Babu University</span>
-          <span class="hero-pill">🏫 School of Computing &bull; Dept. of Data Science</span>
+      <div class="home-bento-3col">
+        <!-- Left Column: Academic Highlights -->
+        <aside class="home-side-card side-left" aria-label="Academic highlights">
+          <div class="side-card-head">
+            <h3>🎓 Academic Highlights</h3>
+            <span class="side-pill pill-emerald">9.43 CGPA</span>
+          </div>
+          <div class="side-list">
+            <div class="side-metric-item">
+              <strong>B.Tech CSE (Data Science)</strong>
+              <span>Mohan Babu University &bull; Section 2</span>
+            </div>
+            <div class="side-metric-item">
+              <strong>🏆 Hackathon Achievement</strong>
+              <span>Aspire For Her &times; Logitech Zonal ’26</span>
+            </div>
+            <div class="side-metric-item">
+              <strong>💻 Featured Builds</strong>
+              <span>Agni Drishti &amp; n8n Telegram Bot</span>
+            </div>
+          </div>
+          <button type="button" class="side-action-btn" data-tab="career">🎯 View Career &amp; Certs &rarr;</button>
+        </aside>
+
+        <!-- Center Column: Main Hero -->
+        <div class="hero">
+          <div class="hero-badges">
+            <span class="hero-pill">🎓 Mohan Babu University</span>
+            <span class="hero-pill">🏫 School of Computing &bull; Dept. of Data Science</span>
+          </div>
+          <h1 class="hero-title">☁️ Cloud Computing</h1>
+          <p class="hero-subtitle">
+            Unified academic learning hub for Cloud Computing, Data Science labs, hackathons,
+            hands-on projects, interactive coding IDE, and career readiness.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-hero-white" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">
+              ☁️ Open Cloud Computing Portal &nearr;
+            </a>
+            <button class="btn-hero-glass" type="button" data-tab="subjects">
+              📚 Explore Subjects
+            </button>
+            <button class="btn-hero-glass" type="button" id="heroProfileBtn">
+              👤 Profile &amp; Resume
+            </button>
+          </div>
         </div>
-        <h1 class="hero-title">☁️ Cloud Computing</h1>
-        <p class="hero-subtitle">
-          Unified academic learning hub for Cloud Computing, Data Science labs, hackathons,
-          hands-on projects, technical skill tracking, and career readiness.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-hero-white" href="cloud-computing.html" target="_blank" rel="noopener noreferrer">
-            ☁️ Open Cloud Computing Portal &nearr;
-          </a>
-          <button class="btn-hero-glass" type="button" data-tab="subjects">
-            📚 Explore Subjects
-          </button>
-          <button class="btn-hero-glass" type="button" id="heroProfileBtn">
-            👤 Profile &amp; Resume
-          </button>
-        </div>
+
+        <!-- Right Column: Quick Portal & IDE Launch -->
+        <aside class="home-side-card side-right" aria-label="Quick lab and IDE launch">
+          <div class="side-card-head">
+            <h3>⚡ Quick Launch</h3>
+            <span class="side-pill pill-blue">62 Lessons</span>
+          </div>
+          <div class="side-quick-links">
+            <a href="cloud-computing.html" target="_blank" rel="noopener noreferrer" class="side-link-btn">
+              <span>☁️ Cloud Computing Portal</span>
+              <span>&nearr;</span>
+            </a>
+            <a href="./data-science-portal/standalone-static/index.html" target="_blank" rel="noopener noreferrer" class="side-link-btn">
+              <span>📊 Data Science Studio</span>
+              <span>&nearr;</span>
+            </a>
+            <button type="button" class="side-link-btn" data-tab="skill-learn">
+              <span>💻 Coding IDE (Java, Python, C, C++)</span>
+              <span>&rarr;</span>
+            </button>
+            <button type="button" class="side-link-btn" data-tab="project">
+              <span>🛠️ Featured Projects</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </aside>
       </div>
 
       <!-- Student Profile Card on Home Page (matching DS Portal Profile) -->
