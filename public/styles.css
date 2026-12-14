@@ -1063,6 +1063,11 @@ body {
   transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
 }
 
+.skill-track-wrap.has-dropdown:hover,
+.skill-track-wrap.has-dropdown:focus-within {
+  z-index: 40;
+}
+
 .skill-track-wrap.has-dropdown:hover .lang-hover-menu,
 .skill-track-wrap.has-dropdown:focus-within .lang-hover-menu {
   opacity: 1;
@@ -1080,6 +1085,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-height: 330px;
+  overflow-y: auto;
 }
 
 .lang-hover-head {
@@ -1095,7 +1102,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   border: 1px solid transparent;
   background: #ffffff;
@@ -1116,28 +1123,68 @@ body {
 .lang-hover-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-width: 0;
+  flex: 1;
 }
 
 .lang-hover-left > span:first-child {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   line-height: 1;
+  flex-shrink: 0;
+}
+
+.hover-topic-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lang-hover-item:hover .hover-topic-num {
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .lang-hover-left strong {
   display: block;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--text);
   margin: 0;
+  line-height: 1.25;
 }
 
 .lang-hover-left small {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
-  margin: 0;
+  margin: 1px 0 0;
+  line-height: 1.25;
+}
+
+.hover-done-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.hover-done-badge.is-done {
+  color: #047857;
+  background: #d1fae5;
+  border-color: #6ee7b7;
 }
 
 .skill-track-card.active {

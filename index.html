@@ -302,7 +302,7 @@
         <div class="lang-hub-head">
           <div>
             <h2>🎯 Select a Skill Track</h2>
-            <p>Click any skill below to browse its contents, track completion %, and practice in the IDE.</p>
+            <p>Hover over any skill card to view its contents list, or click any item to open its IDE &amp; track completion %.</p>
           </div>
           <span class="lang-hub-pill">6 Skills &bull; 62 Interactive Lessons</span>
         </div>
@@ -315,193 +315,93 @@
                 <span class="pct-pill" data-pct-skill="langs">0%</span>
               </div>
               <strong>1. Programming Languages <span class="hover-caret" aria-hidden="true">▾</span></strong>
-              <small>Hover or click for Java, Python, C, C++ &bull; 32 Topics</small>
+              <small>Java, Python, C, C++ &bull; 32 Topics</small>
               <div class="mini-progress-track" aria-hidden="true">
                 <div class="mini-progress-fill" data-bar-skill="langs" style="width: 0%"></div>
               </div>
               <span class="skill-track-count" data-count-skill="langs">0 / 32 completed</span>
             </button>
-
-            <!-- Hover Dropdown List for Java, Python, C, C++ -->
-            <div class="lang-hover-menu" id="langHoverMenu" role="menu" aria-label="Select programming language">
-              <div class="lang-hover-menu-inner">
-                <div class="lang-hover-head">Choose Language</div>
-                <button type="button" class="lang-hover-item" data-lang="java" role="menuitem">
-                  <span class="lang-hover-left">
-                    <span aria-hidden="true">☕</span>
-                    <span>
-                      <strong>Java</strong>
-                      <small>Main.java &bull; 8 topics</small>
-                    </span>
-                  </span>
-                  <span class="pct-pill" data-pct-lang="java">0%</span>
-                </button>
-                <button type="button" class="lang-hover-item" data-lang="python" role="menuitem">
-                  <span class="lang-hover-left">
-                    <span aria-hidden="true">🐍</span>
-                    <span>
-                      <strong>Python</strong>
-                      <small>main.py &bull; 8 topics</small>
-                    </span>
-                  </span>
-                  <span class="pct-pill" data-pct-lang="python">0%</span>
-                </button>
-                <button type="button" class="lang-hover-item" data-lang="c" role="menuitem">
-                  <span class="lang-hover-left">
-                    <span aria-hidden="true">⚙️</span>
-                    <span>
-                      <strong>C</strong>
-                      <small>main.c &bull; 8 topics</small>
-                    </span>
-                  </span>
-                  <span class="pct-pill" data-pct-lang="c">0%</span>
-                </button>
-                <button type="button" class="lang-hover-item" data-lang="cpp" role="menuitem">
-                  <span class="lang-hover-left">
-                    <span aria-hidden="true">⚡</span>
-                    <span>
-                      <strong>C++</strong>
-                      <small>main.cpp &bull; 8 topics</small>
-                    </span>
-                  </span>
-                  <span class="pct-pill" data-pct-lang="cpp">0%</span>
-                </button>
-              </div>
-            </div>
+            <div class="lang-hover-menu" data-hover-menu="langs" role="menu" aria-label="Programming languages menu"></div>
           </div>
 
-          <button type="button" class="skill-track-card" data-skill-track="dsa" role="tab" aria-selected="false">
-            <div class="skill-track-top">
-              <span class="skill-track-icon" aria-hidden="true">🧠</span>
-              <span class="pct-pill" data-pct-skill="dsa">0%</span>
-            </div>
-            <strong>2. Data Structures &amp; Algorithms</strong>
-            <small>Arrays, Stacks, Trees, Graphs &amp; DP &bull; 6 Topics</small>
-            <div class="mini-progress-track" aria-hidden="true">
-              <div class="mini-progress-fill" data-bar-skill="dsa" style="width: 0%"></div>
-            </div>
-            <span class="skill-track-count" data-count-skill="dsa">0 / 6 completed</span>
-          </button>
-
-          <button type="button" class="skill-track-card" data-skill-track="cloud" role="tab" aria-selected="false">
-            <div class="skill-track-top">
-              <span class="skill-track-icon" aria-hidden="true">☁️</span>
-              <span class="pct-pill" data-pct-skill="cloud">0%</span>
-            </div>
-            <strong>3. Cloud Computing Foundations</strong>
-            <small>AWS VPC, S3, Lambda, DynamoDB &amp; Scaling &bull; 6 Topics</small>
-            <div class="mini-progress-track" aria-hidden="true">
-              <div class="mini-progress-fill" data-bar-skill="cloud" style="width: 0%"></div>
-            </div>
-            <span class="skill-track-count" data-count-skill="cloud">0 / 6 completed</span>
-          </button>
-
-          <button type="button" class="skill-track-card" data-skill-track="data" role="tab" aria-selected="false">
-            <div class="skill-track-top">
-              <span class="skill-track-icon" aria-hidden="true">📊</span>
-              <span class="pct-pill" data-pct-skill="data">0%</span>
-            </div>
-            <strong>4. Data Science &amp; Databases</strong>
-            <small>Stats, Wrangling, SQLite SQL &amp; ML &bull; 6 Topics</small>
-            <div class="mini-progress-track" aria-hidden="true">
-              <div class="mini-progress-fill" data-bar-skill="data" style="width: 0%"></div>
-            </div>
-            <span class="skill-track-count" data-count-skill="data">0 / 6 completed</span>
-          </button>
-
-          <button type="button" class="skill-track-card" data-skill-track="tools" role="tab" aria-selected="false">
-            <div class="skill-track-top">
-              <span class="skill-track-icon" aria-hidden="true">🛠️</span>
-              <span class="pct-pill" data-pct-skill="tools">0%</span>
-            </div>
-            <strong>5. Developer Tools &amp; Web Stacks</strong>
-            <small>Git, ES6 JS, Flask, Node &amp; React State &bull; 6 Topics</small>
-            <div class="mini-progress-track" aria-hidden="true">
-              <div class="mini-progress-fill" data-bar-skill="tools" style="width: 0%"></div>
-            </div>
-            <span class="skill-track-count" data-count-skill="tools">0 / 6 completed</span>
-          </button>
-
-          <button type="button" class="skill-track-card" data-skill-track="certs" role="tab" aria-selected="false">
-            <div class="skill-track-top">
-              <span class="skill-track-icon" aria-hidden="true">🏅</span>
-              <span class="pct-pill" data-pct-skill="certs">0%</span>
-            </div>
-            <strong>6. Industry Specializations &amp; Content</strong>
-            <small>Microsoft Python, Google Data &amp; TechEd Telugu &bull; 6 Topics</small>
-            <div class="mini-progress-track" aria-hidden="true">
-              <div class="mini-progress-fill" data-bar-skill="certs" style="width: 0%"></div>
-            </div>
-            <span class="skill-track-count" data-count-skill="certs">0 / 6 completed</span>
-          </button>
-        </div>
-
-        <!-- Programming Languages Sub-Selector (Java, Python, C, C++) -->
-        <div class="lang-subpanel" id="langSubSelectorPanel">
-          <div class="lang-subpanel-head">
-            <strong>Choose a Language under Programming Languages:</strong>
-            <span>Click any language card to open its contents &amp; IDE</span>
+          <div class="skill-track-wrap has-dropdown">
+            <button type="button" class="skill-track-card" data-skill-track="dsa" role="tab" aria-selected="false" aria-haspopup="true">
+              <div class="skill-track-top">
+                <span class="skill-track-icon" aria-hidden="true">🧠</span>
+                <span class="pct-pill" data-pct-skill="dsa">0%</span>
+              </div>
+              <strong>2. Data Structures &amp; Algorithms <span class="hover-caret" aria-hidden="true">▾</span></strong>
+              <small>Arrays, Stacks, Trees, Graphs &amp; DP &bull; 6 Topics</small>
+              <div class="mini-progress-track" aria-hidden="true">
+                <div class="mini-progress-fill" data-bar-skill="dsa" style="width: 0%"></div>
+              </div>
+              <span class="skill-track-count" data-count-skill="dsa">0 / 6 completed</span>
+            </button>
+            <div class="lang-hover-menu" data-hover-menu="dsa" role="menu" aria-label="DSA topics menu"></div>
           </div>
-          <div class="lang-selector-grid" role="tablist" aria-label="Choose programming language">
-            <button type="button" class="lang-card lang-java" data-lang="java" role="tab" aria-selected="false">
-              <span class="lang-icon" aria-hidden="true">☕</span>
-              <div class="lang-card-body">
-                <div class="lang-card-title-row">
-                  <strong>Java</strong>
-                  <span class="pct-pill" data-pct-lang="java">0%</span>
-                </div>
-                <span>8 Topics &bull; Main.java</span>
-                <small>OOP, Arrays, Collections &amp; Exceptions</small>
-                <div class="mini-progress-track" aria-hidden="true">
-                  <div class="mini-progress-fill" data-bar-lang="java" style="width: 0%"></div>
-                </div>
-              </div>
-            </button>
 
-            <button type="button" class="lang-card lang-python" data-lang="python" role="tab" aria-selected="false">
-              <span class="lang-icon" aria-hidden="true">🐍</span>
-              <div class="lang-card-body">
-                <div class="lang-card-title-row">
-                  <strong>Python</strong>
-                  <span class="pct-pill" data-pct-lang="python">0%</span>
-                </div>
-                <span>8 Topics &bull; main.py</span>
-                <small>Python 3.12, Data Structures &amp; OOP</small>
-                <div class="mini-progress-track" aria-hidden="true">
-                  <div class="mini-progress-fill" data-bar-lang="python" style="width: 0%"></div>
-                </div>
+          <div class="skill-track-wrap has-dropdown">
+            <button type="button" class="skill-track-card" data-skill-track="cloud" role="tab" aria-selected="false" aria-haspopup="true">
+              <div class="skill-track-top">
+                <span class="skill-track-icon" aria-hidden="true">☁️</span>
+                <span class="pct-pill" data-pct-skill="cloud">0%</span>
               </div>
+              <strong>3. Cloud Computing Foundations <span class="hover-caret" aria-hidden="true">▾</span></strong>
+              <small>AWS VPC, S3, Lambda, DynamoDB &amp; Scaling &bull; 6 Topics</small>
+              <div class="mini-progress-track" aria-hidden="true">
+                <div class="mini-progress-fill" data-bar-skill="cloud" style="width: 0%"></div>
+              </div>
+              <span class="skill-track-count" data-count-skill="cloud">0 / 6 completed</span>
             </button>
+            <div class="lang-hover-menu" data-hover-menu="cloud" role="menu" aria-label="Cloud Computing topics menu"></div>
+          </div>
 
-            <button type="button" class="lang-card lang-c" data-lang="c" role="tab" aria-selected="false">
-              <span class="lang-icon" aria-hidden="true">⚙️</span>
-              <div class="lang-card-body">
-                <div class="lang-card-title-row">
-                  <strong>C</strong>
-                  <span class="pct-pill" data-pct-lang="c">0%</span>
-                </div>
-                <span>8 Topics &bull; main.c</span>
-                <small>Pointers, Arrays, Structs &amp; Memory</small>
-                <div class="mini-progress-track" aria-hidden="true">
-                  <div class="mini-progress-fill" data-bar-lang="c" style="width: 0%"></div>
-                </div>
+          <div class="skill-track-wrap has-dropdown">
+            <button type="button" class="skill-track-card" data-skill-track="data" role="tab" aria-selected="false" aria-haspopup="true">
+              <div class="skill-track-top">
+                <span class="skill-track-icon" aria-hidden="true">📊</span>
+                <span class="pct-pill" data-pct-skill="data">0%</span>
               </div>
+              <strong>4. Data Science &amp; Databases <span class="hover-caret" aria-hidden="true">▾</span></strong>
+              <small>Stats, Wrangling, SQLite SQL &amp; ML &bull; 6 Topics</small>
+              <div class="mini-progress-track" aria-hidden="true">
+                <div class="mini-progress-fill" data-bar-skill="data" style="width: 0%"></div>
+              </div>
+              <span class="skill-track-count" data-count-skill="data">0 / 6 completed</span>
             </button>
+            <div class="lang-hover-menu" data-hover-menu="data" role="menu" aria-label="Data Science topics menu"></div>
+          </div>
 
-            <button type="button" class="lang-card lang-cpp" data-lang="cpp" role="tab" aria-selected="false">
-              <span class="lang-icon" aria-hidden="true">⚡</span>
-              <div class="lang-card-body">
-                <div class="lang-card-title-row">
-                  <strong>C++</strong>
-                  <span class="pct-pill" data-pct-lang="cpp">0%</span>
-                </div>
-                <span>8 Topics &bull; main.cpp</span>
-                <small>Modern C++17, OOP &amp; STL Containers</small>
-                <div class="mini-progress-track" aria-hidden="true">
-                  <div class="mini-progress-fill" data-bar-lang="cpp" style="width: 0%"></div>
-                </div>
+          <div class="skill-track-wrap has-dropdown">
+            <button type="button" class="skill-track-card" data-skill-track="tools" role="tab" aria-selected="false" aria-haspopup="true">
+              <div class="skill-track-top">
+                <span class="skill-track-icon" aria-hidden="true">🛠️</span>
+                <span class="pct-pill" data-pct-skill="tools">0%</span>
               </div>
+              <strong>5. Developer Tools &amp; Web Stacks <span class="hover-caret" aria-hidden="true">▾</span></strong>
+              <small>Git, ES6 JS, Flask, Node &amp; React State &bull; 6 Topics</small>
+              <div class="mini-progress-track" aria-hidden="true">
+                <div class="mini-progress-fill" data-bar-skill="tools" style="width: 0%"></div>
+              </div>
+              <span class="skill-track-count" data-count-skill="tools">0 / 6 completed</span>
             </button>
+            <div class="lang-hover-menu" data-hover-menu="tools" role="menu" aria-label="Developer Tools topics menu"></div>
+          </div>
+
+          <div class="skill-track-wrap has-dropdown">
+            <button type="button" class="skill-track-card" data-skill-track="certs" role="tab" aria-selected="false" aria-haspopup="true">
+              <div class="skill-track-top">
+                <span class="skill-track-icon" aria-hidden="true">🏅</span>
+                <span class="pct-pill" data-pct-skill="certs">0%</span>
+              </div>
+              <strong>6. Industry Specializations &amp; Content <span class="hover-caret" aria-hidden="true">▾</span></strong>
+              <small>Microsoft Python, Google Data &amp; TechEd Telugu &bull; 6 Topics</small>
+              <div class="mini-progress-track" aria-hidden="true">
+                <div class="mini-progress-fill" data-bar-skill="certs" style="width: 0%"></div>
+              </div>
+              <span class="skill-track-count" data-count-skill="certs">0 / 6 completed</span>
+            </button>
+            <div class="lang-hover-menu" data-hover-menu="certs" role="menu" aria-label="Specializations topics menu"></div>
           </div>
         </div>
 

@@ -1010,13 +1010,13 @@
   let activeSkillGroup = 'langs';
   let activeTrackKey = null;
   let activeTopicIdx = 0;
+  let lastLangKey = 'java';
   let pyodidePromise = null;
   let jscppPromise = null;
   let progressState = loadProgress();
 
   const skillTrackCards = document.querySelectorAll('.skill-track-card[data-skill-track]');
-  const langSubPanel = document.getElementById('langSubSelectorPanel');
-  const langTriggers = document.querySelectorAll('[data-lang]');
+  const hoverMenuContainers = document.querySelectorAll('[data-hover-menu]');
 
   const overallPercentBadge = document.getElementById('overallPercentBadge');
   const overallProgressCount = document.getElementById('overallProgressCount');
@@ -1157,6 +1157,9 @@
         markTopicCompleteBtn.textContent = isDone ? '✓ Completed' : '○ Mark Complete';
       }
     }
+
+    // 5. Re-render uniform hover menus with updated percentages & check badges
+    renderHoverMenus();
   }
 
   function syncLineNumbers() {
@@ -1272,28 +1275,87 @@
     });
   }
 
-  function openTrack(trackKey) {
+  function renderHoverMenus() {
+    hoverMenuContainers.forEach((container) => {
+      const groupKey = container.dataset.hoverMenu;
+      const inner = document.createElement('div');
+      inner.className = 'lang-hover-menu-inner';
+
+      const head = document.createElement('div');
+      head.className = 'lang-hover-head';
+
+      if (groupKey === 'langs') {
+        head.textContent = 'Choose Language';
+        inner.appendChild(head);
+
+        ['java', 'python', 'c', 'cpp'].forEach((langKey) => {
+          const cfg = TRACKS[langKey];
+          const stats = countTrackStats(langKey);
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = `lang-hover-item${activeTrackKey === langKey ? ' active' : ''}`;
+          item.setAttribute('role', 'menuitem');
+
+          const iconEmoji = cfg.badge.split(' ')[0];
+          item.innerHTML =
+            `<span class="lang-hover-left"><span aria-hidden="true">${iconEmoji}</span><span><strong></strong><small></small></span></span>` +
+            `<span class="pct-pill${stats.pct === 100 ? ' is-full' : ''}">${stats.pct}%</span>`;
+          item.querySelector('strong').textContent = cfg.name;
+          item.querySelector('small').textContent = `${cfg.filename} • ${cfg.topics.length} topics`;
+
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            item.blur();
+            openTrack(langKey, 0);
+          });
+          inner.appendChild(item);
+        });
+      } else {
+        const cfg = TRACKS[groupKey];
+        if (!cfg) return;
+        head.textContent = `${cfg.name} Contents`;
+        inner.appendChild(head);
+
+        cfg.topics.forEach((topic, idx) => {
+          const isDone = Boolean(progressState[topic.id]);
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = `lang-hover-item${activeTrackKey === groupKey && activeTopicIdx === idx ? ' active' : ''}`;
+          item.setAttribute('role', 'menuitem');
+
+          item.innerHTML =
+            `<span class="lang-hover-left"><span class="hover-topic-num">${idx + 1}</span><span><strong></strong><small></small></span></span>` +
+            `<span class="hover-done-badge${isDone ? ' is-done' : ''}">${isDone ? '✓ Done' : '○ Open'}</span>`;
+          item.querySelector('strong').textContent = topic.title;
+          item.querySelector('small').textContent = topic.subtitle;
+
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            item.blur();
+            openTrack(groupKey, idx);
+          });
+          inner.appendChild(item);
+        });
+      }
+
+      container.innerHTML = '';
+      container.appendChild(inner);
+    });
+  }
+
+  function openTrack(trackKey, topicIdx = 0) {
     const trackCfg = TRACKS[trackKey];
     if (!trackCfg) return;
     activeTrackKey = trackKey;
     activeSkillGroup = trackCfg.skillGroup;
+    if (['java', 'python', 'c', 'cpp'].includes(trackKey)) {
+      lastLangKey = trackKey;
+    }
 
     skillTrackCards.forEach((card) => {
       const isMatch = card.dataset.skillTrack === activeSkillGroup;
       card.classList.toggle('active', isMatch);
       card.setAttribute('aria-selected', String(isMatch));
-    });
-
-    if (langSubPanel) {
-      langSubPanel.hidden = activeSkillGroup !== 'langs';
-    }
-
-    langTriggers.forEach((el) => {
-      const isSelected = el.dataset.lang === trackKey;
-      el.classList.toggle('active', isSelected);
-      if (el.getAttribute('role') === 'tab') {
-        el.setAttribute('aria-selected', String(isSelected));
-      }
     });
 
     wsBadgeEl.textContent = trackCfg.badge;
@@ -1302,43 +1364,24 @@
     runtimeBadgeEl.textContent = trackCfg.runtime;
 
     renderTopicList(trackKey);
-    selectTopic(0);
+    selectTopic(topicIdx);
 
     workspaceEl.hidden = false;
     workspaceEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function selectSkillGroup(groupKey) {
-    activeSkillGroup = groupKey;
-    skillTrackCards.forEach((card) => {
-      const isMatch = card.dataset.skillTrack === groupKey;
-      card.classList.toggle('active', isMatch);
-      card.setAttribute('aria-selected', String(isMatch));
-    });
-
     if (groupKey === 'langs') {
-      if (langSubPanel) langSubPanel.hidden = false;
-      if (!['java', 'python', 'c', 'cpp'].includes(activeTrackKey)) {
-        closeWorkspace(false);
-      }
+      openTrack(lastLangKey, 0);
       return;
     }
-
-    if (langSubPanel) langSubPanel.hidden = true;
-    openTrack(groupKey);
+    openTrack(groupKey, 0);
   }
 
-  function closeWorkspace(clearLangHighlight = true) {
+  function closeWorkspace() {
     activeTrackKey = null;
     workspaceEl.hidden = true;
-    if (clearLangHighlight) {
-      langTriggers.forEach((el) => {
-        el.classList.remove('active');
-        if (el.getAttribute('role') === 'tab') {
-          el.setAttribute('aria-selected', 'false');
-        }
-      });
-    }
+    renderHoverMenus();
   }
 
   async function ensurePyodide() {
@@ -1547,17 +1590,13 @@
   }
 
   skillTrackCards.forEach((card) => {
-    card.addEventListener('click', () => selectSkillGroup(card.dataset.skillTrack));
-  });
-
-  langTriggers.forEach((el) => {
-    el.addEventListener('click', () => {
-      el.blur();
-      openTrack(el.dataset.lang);
+    card.addEventListener('click', () => {
+      card.blur();
+      selectSkillGroup(card.dataset.skillTrack);
     });
   });
 
-  closeWsBtn?.addEventListener('click', () => closeWorkspace(true));
+  closeWsBtn?.addEventListener('click', closeWorkspace);
 
   markTopicCompleteBtn?.addEventListener('click', () => {
     if (!activeTrackKey) return;
