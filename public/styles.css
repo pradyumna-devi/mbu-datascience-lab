@@ -2575,6 +2575,38 @@ body {
   color: var(--text-muted);
 }
 
+/* Hackathon Certificate PDF Controls & Modal */
+.hack-cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cert-btn {
+  font-size: 0.82rem;
+  padding: 8px 14px;
+}
+
+.modal-cert-viewer {
+  max-width: 920px;
+}
+
+.cert-pdf-viewport {
+  background: #f1f5f9;
+  padding: 16px;
+}
+
+.cert-pdf-frame {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  min-height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
 /* Footer */
 .site-footer {
   background: var(--surface);

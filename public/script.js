@@ -109,13 +109,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Student Profile & Resume Modals
+  // Student Profile, Resume & Hackathon Certificate Modals
   const profileModal = document.getElementById('profileModal');
   const resumeModal = document.getElementById('resumeModal');
+  const certificateModal = document.getElementById('certificateModal');
 
   function openProfileModal() {
     closeDrawer();
     resumeModal.hidden = true;
+    if (certificateModal) certificateModal.hidden = true;
     profileModal.hidden = false;
   }
 
@@ -126,11 +128,23 @@ document.addEventListener('DOMContentLoaded', () => {
   function openResumeModal() {
     closeDrawer();
     profileModal.hidden = true;
+    if (certificateModal) certificateModal.hidden = true;
     resumeModal.hidden = false;
   }
 
   function closeResumeModal() {
     resumeModal.hidden = true;
+  }
+
+  function openCertificateModal() {
+    closeDrawer();
+    profileModal.hidden = true;
+    resumeModal.hidden = true;
+    if (certificateModal) certificateModal.hidden = false;
+  }
+
+  function closeCertificateModal() {
+    if (certificateModal) certificateModal.hidden = true;
   }
 
   ['headerProfileBtn', 'drawerProfileBtn', 'heroProfileBtn', 'homeOpenProfileModalBtn'].forEach((id) => {
@@ -141,8 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById(id)?.addEventListener('click', openResumeModal);
   });
 
+  document.getElementById('openHackathonCertBtn')?.addEventListener('click', openCertificateModal);
   document.getElementById('closeProfileModalBtn')?.addEventListener('click', closeProfileModal);
   document.getElementById('closeResumeModalBtn')?.addEventListener('click', closeResumeModal);
+  document.getElementById('closeCertModalBtn')?.addEventListener('click', closeCertificateModal);
 
   document.getElementById('printResumeBtn')?.addEventListener('click', () => {
     window.print();
@@ -156,11 +172,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === resumeModal) closeResumeModal();
   });
 
+  certificateModal?.addEventListener('click', (e) => {
+    if (e.target === certificateModal) closeCertificateModal();
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       if (drawerNav.classList.contains('open')) closeDrawer();
       if (!profileModal.hidden) closeProfileModal();
       if (!resumeModal.hidden) closeResumeModal();
+      if (certificateModal && !certificateModal.hidden) closeCertificateModal();
     }
   });
 });
